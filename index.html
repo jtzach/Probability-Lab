@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="A hands-on probability laboratory for discrete and continuous random variables, with guided experiments, a distribution explorer and classroom challenges.">
+<meta name="description" content="A hands-on probability laboratory for discrete and continuous random variables, with guided experiments, confidence intervals, a distribution explorer and classroom challenges.">
 <title>Probability in the Real World · Probability Lab</title>
 <style>:root{color-scheme:light;--paper:#f6f6ef;--panel:#fffefa;--ink:#183934;--muted:#51655d;--teal:#17695c;--tint:#e9efe5;--orange:#cf6432;--line:#cfd6cb;--grid:#dce2d6;--soft:#f2f4ec;--on-teal:white;--serif:"Baskervville","Iowan Old Style",Georgia,serif;--sans:"Inter","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;--w:1280px}
 :root.dark{color-scheme:dark;--paper:#15251f;--panel:#1b3029;--ink:#eef3e5;--muted:#b4c5b8;--teal:#88d2b7;--tint:#253c31;--orange:#ffa575;--line:#42574b;--grid:#344b40;--soft:#20372c;--on-teal:#102f24}
@@ -444,13 +444,333 @@ main{padding:0 clamp(20px,4vw,60px) 3rem;min-height:70vh;outline:0}h1,h2,h3,h4,p
 @media (max-width: 720px) {
   .lesson-intro { grid-template-columns: minmax(0,1fr); gap: .7rem; margin-bottom: 1rem; }
 }
+
+.ci-feature,.ci-library .panel,.ci-actions,.ci-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+.ci-feature{background:var(--tint);padding:1.25rem clamp(1rem,3vw,2.5rem);border-radius:12px;margin-bottom:2rem;gap:clamp(1rem,3vw,2rem)}
+.ci-feature>svg{width:clamp(110px,13vw,175px)}
+.ci-feature .btn svg{width:18px;height:18px}
+.ci-body .btn[aria-pressed=true]:hover{color:var(--on-teal);background:var(--teal)}
+.ci-feature>div:first-of-type{flex:1 1 260px}
+.ci-feature h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+.ci-feature h2 a{color:inherit;text-decoration:none}
+.ci-feature p,.ci-library p,.ci-credit{color:var(--muted);margin:.5rem 0 0;max-width:60ch}
+.ci-tabs{gap:.35rem .5rem;margin:0 0 1.3rem;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.ci-tabs a{color:var(--muted);text-decoration:none;padding:.45rem .7rem;font-size:.93rem;border-radius:6px;font-weight:600}
+.ci-tabs a[aria-current],.ci-tabs a:hover{color:var(--teal);background:var(--tint)}
+.ci-library{max-width:63rem;margin-top:1.65rem;display:grid;gap:1rem}
+.ci-library .panel,.ci-actions{justify-content:space-between}
+.ci-library p{margin:.4rem 0;font-size:.95rem}
+.ci-library .panel a:not(.btn),.ci-switch{font-size:.9rem}
+.ci-switch{display:inline-block;margin-top:.9rem}
+.ci-actions{border-top:1px solid var(--line);padding-top:1.25rem;margin-top:2rem}
+.ci-normal figure svg{display:block;width:100%}
+.ci-normal .controls{margin:1rem 0}
+.ci-normal label,.ci-normal output{font-weight:600}
+.ci-normal input{display:block;width:100%;margin:.8rem 0 1.3rem}
+.ci-normal output{float:right;color:var(--teal)}
+.ci-normal .btn[aria-pressed=true]{background:var(--teal);color:var(--on-teal)}
+.ci-normal figcaption{color:var(--muted);font-size:.9rem}
+.ci-normal .normal-result{color:var(--teal);font:400 clamp(1.7rem,3vw,2.55rem)/1.2 var(--serif);margin:.45rem 0}
+.ci-normal .normal-note{margin-top:1.15rem;padding:1rem;background:var(--soft);border-radius:8px}
+.ci-normal .normal-calc{margin:1rem 0;color:var(--formula-ink);background:var(--formula-bg);padding:.8rem 1rem;border-radius:7px;font-variant-numeric:tabular-nums}
+
+.stats-lab{padding-top:1.5rem;--formula-ink:var(--equation-ink);--formula-bg:var(--equation-bg);--formula-line:var(--equation-edge)}
+.stats-lab h1{font:400 clamp(2.3rem,4.6vw,4rem)/1.06 var(--serif);letter-spacing:-.04em;margin:0}
+.stats-lab :is(h2,h3,p,figure){margin:0}
+.stats-lab p+p{margin-top:.55rem}
+.stats-lab input[type=number],.stats-lab select{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+.stats-lab svg{max-width:100%}
+.ci-feature .controls{display:flex;gap:.6rem;flex-wrap:wrap}
+.ci-feature h2{margin:0}
+.ci-feature p{margin-bottom:0}
+.stats-lab .ci-library p{margin:.45rem 0}
+.stats-lab .ci-credit{margin-top:.65rem}
+.main-nav a{white-space:nowrap}
+@media(max-width:1100px){.top-inner{flex-wrap:wrap;gap:0;min-height:0;padding-top:10px}.main-nav{order:3;flex:0 0 100%;margin-top:6px;justify-content:space-between}.main-nav a{padding:.55rem 0}}
+@media(max-width:640px){.main-nav{display:flex;gap:0 1rem;flex-wrap:wrap;justify-content:center}.main-nav a{font-size:.85rem;min-height:32px;padding:.4rem 0}.ci-tabs{gap:3px}.ci-tabs a{font-size:.82rem;padding:.42rem .48rem}.ci-feature>svg{display:none}.ci-actions{align-items:flex-start;flex-direction:column}.ci-normal .btn{font-size:.83rem;padding:.5rem .65rem}}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.stats-lab .panel{padding:clamp(15px,2vw,27px);border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}.stats-lab .panel-head,.stats-lab .controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.stats-lab .panel-head{justify-content:space-between;margin-bottom:12px}.stats-lab .panel h2{font-size:clamp(1.25rem,2vw,1.65rem)}.stats-lab .intro-gloss{font-size:.87rem;line-height:1.42;margin-top:.28rem}.demo-player{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin:.75rem 0 1.1rem}.demo-player .demo-button{font-size:.9rem}.demo-player svg{width:14px;height:14px}.demo-meter{width:clamp(62px,13vw,130px);height:5px;border-radius:4px;background:var(--line);overflow:hidden}.demo-meter i{display:block;width:0;height:100%;background:var(--teal)}.demo-clock{font:600 .77rem/1.2 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}.demo-player [hidden], [hidden]{display:none!important}
+.stats-lab .lesson-intro{margin:1.15rem 0}
+.stats-lab .intro-equation{font:1.12rem/1.4 Georgia,serif;overflow-wrap:anywhere;margin-top:.4rem}
+@media(max-width:760px){.stats-lab .lesson-grid,.stats-lab .lesson-intro{grid-template-columns:minmax(0,1fr)}}
+
+.cov-lab figure svg { display:block; width:100%; }
+.cov-grid { align-items:stretch; }
+.cov-grid figure { margin:0 auto; max-width:590px; }
+.cov-small,.cov-clt figcaption { font-size:.9rem; color:var(--muted); }
+.cov-key { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; margin:.55rem 0; font-size:.88rem; font-weight:650; color:var(--teal); }
+.cov-key span+span { color:var(--orange); }
+.cov-actions { display:flex; flex-direction:column; align-items:stretch; gap:1.1rem; }
+.cov-settings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.cov-settings label { display:flex; flex-direction:column; justify-content:space-between; gap:.4rem; font-size:.93rem; font-weight:600; }
+.cov-settings select { width:100%; height:42px; }
+.cov-score { display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem .8rem; padding:1rem; background:var(--tint); color:var(--teal); border-radius:8px; font-variant-numeric:tabular-nums; }
+.cov-score strong { font:400 clamp(1.9rem,3.2vw,3.25rem)/1.08 var(--serif); letter-spacing:-.045em; }
+.cov-score span { font-size:.96rem; font-weight:600; }
+.cov-details { margin-top:auto; border-top:1px solid var(--line); padding-top:.85rem; font-size:.94rem; }
+.cov-details summary { font-weight:650; color:var(--teal); }
+.cov-details p { margin-top:.65rem; max-width:90ch; }
+.cov-clt { margin-top:18px; }
+.cov-clt>p { max-width:96ch; margin:.8rem 0 1.2rem; }
+.cov-clt figure { padding:1rem; background:var(--soft); border-radius:8px; }
+.cov-clt .lesson-grid { align-items:stretch; }
+.cov-clt svg { margin-block:.6rem; }
+.cov-clt figcaption strong { color:var(--ink); }
+@media (max-width:520px) {
+  .cov-key { font-size:.82rem; gap:.3rem .65rem; }
+  .cov-settings { gap:.6rem; }
+  .cov-lab .controls { gap:.45rem; }
+  .cov-lab .controls .btn { padding-inline:.63rem; }
+  .cov-clt figure { padding:.75rem; }
+  .cov-lab figure svg text { font-size:18px; }
+}
+
+.case-tabs { margin:0 0 1.2rem; gap:.45rem }
+.case-tabs [aria-pressed=true] { color:var(--on-teal); background:var(--teal); border-color:var(--teal) }
+.case-lab .panel { font-variant-numeric:tabular-nums }
+.case-lab .panel-head button { font-size:.82rem; padding:.35rem .75rem; min-height:34px }
+.case-bar { margin:1rem 0 }
+.case-bar>div:first-child,.case-settings>div,.case-key,.case-extents {
+  display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap
+}
+.case-track { height:13px; background:var(--soft); border-radius:3px; margin:.4rem 0 .18rem }
+.case-track i { display:block; height:100%; background:var(--teal); border-radius:inherit }
+.case-bar+.case-bar .case-track i { background:var(--orange) }
+.case-bar small,.case-range span,.case-key,.case-extents { color:var(--muted); font-size:.86rem }
+.case-dots { display:grid; grid-template-columns:repeat(20,1fr); gap:4px; margin:1.2rem auto .6rem; max-width:440px }
+.case-dots i { aspect-ratio:1; border-radius:50%; border:1px solid var(--muted) }
+.case-dots .yes { background:var(--teal); border-color:var(--teal) }
+.case-key { justify-content:center; column-gap:1rem }
+.case-key strong,.case-settings output,.case-range strong,.case-work summary { color:var(--teal) }
+.case-settings { margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--line); font-size:.92rem; font-weight:600 }
+.case-settings input { display:block; width:100%; margin:.5rem 0 .85rem; min-height:24px }
+.case-range { margin:1.2rem 0 .8rem; text-align:center }
+.case-range strong { display:block; font:400 clamp(1.45rem,2.6vw,2rem)/1.15 var(--serif); letter-spacing:-.03em }
+.case-axis { position:relative; height:106px; margin:.5rem auto; background:var(--soft); border-radius:8px }
+.case-axis::before { content:""; position:absolute; left:4%; right:4%; top:50%; border-top:1px solid var(--muted) }
+.case-ref { position:absolute; top:6px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:.82rem; color:var(--muted) }
+.case-ref::after { content:""; position:absolute; left:50%; top:100%; height:50px; border-left:2px dashed var(--muted) }
+.case-extents { position:absolute; left:4%; right:4%; bottom:6px; font-size:.8rem }
+.case-line { position:absolute; top:calc(50% - 2px); height:5px; background:var(--teal) }
+.case-line::before,.case-line::after { content:""; position:absolute; top:-6px; height:17px; width:3px; background:var(--teal) }
+.case-line::before { left:-1.5px }
+.case-line::after { right:-1.5px }
+.case-line b { position:absolute; width:16px; height:16px; border:2px solid var(--panel); border-radius:100%; left:50%; top:50%; transform:translate(-50%,-50%); background:var(--orange) }
+.case-point { text-align:center; font-size:.91rem }
+.case-point::first-letter { color:var(--orange) }
+.case-conclusion { background:var(--tint); padding:.7rem .9rem; border-radius:6px; font-weight:600; margin-top:1rem }
+.case-work { margin-top:1rem; font-size:.92rem; overflow-wrap:anywhere }
+.case-work summary { font-weight:650 }
+.case-work p:first-child { margin-top:.6rem }
+@media(max-width:540px) {
+  .case-tabs .btn { font-size:.82rem; padding:.5rem .65rem }
+  .case-dots { gap:3px }
+}
+
+.plan { font-variant-numeric: tabular-nums; }
+.plan-switch { margin-bottom: 1rem; }
+.plan-switch [aria-pressed="true"] { background: var(--tint); color: var(--teal); border-color: var(--teal); }
+.plan-caption, .plan-legend, .plan-numbers, .plan-result span { color: var(--muted); font-size: .9rem; }
+.plan-caption { margin-top: .6rem; }
+.plan-picture figure { margin: 1.2rem 0; }
+.plan-row { --interval: var(--orange); }
+.plan-row.fits { --interval: var(--teal); }
+.plan-row + .plan-row { margin-top: 1.05rem; }
+.plan-pair, .plan-controls label > span, .plan-choice, .plan-result, .plan-legend {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .7rem; justify-content: space-between;
+}
+.plan-pair span:last-child { color: var(--interval); font-weight: 650; }
+.plan-axis {
+  display: grid; align-items: center; justify-items: center; grid-template-columns: 100%; margin: .4rem 0;
+  height: 2.2rem; background: linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;
+}
+.plan-axis i, .plan-axis b { grid-area: 1 / 1; }
+.plan-axis i, .plan-legend i { background: var(--tint); border-inline: 1px dashed var(--teal); height: 100%; }
+.plan-axis b, .plan-legend b { position: relative; color: var(--interval,var(--muted)); height: 4px; background: currentColor; }
+.plan-axis b::before, .plan-legend b::before {
+  content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: .64rem; height: .64rem; border: 2px solid var(--panel); border-radius: 50%; background: currentColor;
+}
+.plan-axis b::after { content: ""; position: absolute; inset: -5px -1px; border-inline: 2px solid; }
+.plan-legend { justify-content: center; font-size: .8rem; gap: .5rem 1.2rem; }
+.plan-legend span { display: inline-flex; align-items: center; gap: .45rem; }
+.plan-legend i { width: 1.6rem; height: 1rem; }
+.plan-legend b { width: 1.6rem; height: 2px; }
+.plan-message { margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+.plan-controls label { display: block; margin: 1rem 0; font-weight: 600; font-size: .95rem; }
+.plan-controls input { width: 100%; height: 1.5rem; margin: .45rem 0 0; display: block; }
+.plan-controls output { color: var(--teal); }
+.plan-controls .plan-choice { display: flex; }
+.plan-choice select { font-weight: 400; max-width: 100%; }
+.plan-result { margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: 1rem; gap: .8rem; }
+.plan-result strong { display: block; color: var(--teal); font-size: 1.35rem; }
+.plan-work { margin-top: 1.1rem; font-size: .94rem; }
+.plan-work summary { font-weight: 650; }
+.plan-work [data-plan="work"] { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; margin-top: 1rem; }
+.plan-work table { width: 100%; text-align: left; border-collapse: collapse; margin-bottom: .8rem; }
+.plan-work :is(th,td) { border-bottom: 1px solid var(--line); padding: .14rem .35rem; }
+.plan-equations { margin: .8rem 0; padding: .85rem; border-radius: 6px; background: var(--formula-bg); color: var(--formula-ink); font: 1rem/1.6 Georgia,serif; }
+@media (max-width:720px) {
+  .plan-work [data-plan="work"] { grid-template-columns: minmax(0,1fr); }
+  .plan-switch .btn { padding-inline: .7rem; }
+  .plan-pair { font-size: .87rem; }
+  .plan-legend { justify-content: flex-start; }
+}
+
+.study-page {
+  color: var(--ink, #183934);
+  min-width: 0;
+  padding-bottom: 2rem;
+}
+
+.study-heading { margin: .25rem 0 1.65rem; }
+.study-heading h1 { margin: 0; }
+.study-quiz { max-width: 53rem; padding: 0; overflow: hidden; }
+.study-quiz-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem .85rem;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--line, #cfd6cb);
+  background: var(--soft, var(--paper, #f6f6ef));
+}
+.study-quiz-bar > label {
+  color: var(--muted, #51655d);
+  font-size: .87rem;
+  font-weight: 650;
+}
+.study-quiz-bar select, .study-number input {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 2.65rem;
+  border: 1px solid var(--line, #cfd6cb);
+  border-radius: .45rem;
+  padding: .4rem .65rem;
+  color: var(--ink, #183934);
+  background-color: var(--panel, #fffefa);
+  font: inherit;
+}
+.study-score {
+  margin-left: auto;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted, #51655d);
+  white-space: nowrap;
+}
+.study-question-body { padding: clamp(1rem, 3.2vw, 2rem); }
+.study-question-body h2 {
+  margin: 0 0 1.25rem;
+  max-width: 40ch;
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.19;
+  letter-spacing: -.025em;
+}
+.study-choices { display: grid; gap: .55rem; }
+.study-choice {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--line, #cfd6cb);
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.study-choice input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--teal, #17695c);
+}
+.study-choice:has(:checked) {
+  border-color: var(--teal, #17695c);
+  background: var(--tint, #e9efe5);
+}
+.study-choice:focus-within { outline: 2px solid var(--teal, #17695c); }
+.study-number { display: grid; gap: .35rem; max-width: 16rem; }
+.study-number span { font-size: .9rem; color: var(--muted, #51655d); }
+.study-number input { width: 100%; }
+.study-check-row, .study-pagination, .study-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem .85rem;
+}
+.study-check-row { margin-top: 1.2rem; }
+.study-check-row [aria-live] { font-size: .95rem; }
+.study-check-row [data-state="correct"] { font-weight: 700; color: var(--teal, #17695c); }
+.study-explain {
+  margin: 1.1rem 0;
+  padding: .75rem 0;
+  border-top: 1px solid var(--line, #cfd6cb);
+  border-bottom: 1px solid var(--line, #cfd6cb);
+}
+.study-page summary { cursor: pointer; }
+.study-explain summary, .study-reading summary { color: var(--teal, #17695c); font-weight: 600; }
+.study-explain p { margin: .5rem 0 .1rem; max-width: 63ch; }
+.study-pagination { justify-content: space-between; }
+.study-pagination button:disabled { opacity: .48; }
+
+.study-note-list, .study-sources { max-width: 62rem; }
+.study-topic { border-top: 1px solid var(--line, #cfd6cb); }
+.study-topic:last-child { border-bottom: 1px solid var(--line, #cfd6cb); }
+.study-topic > summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(12rem, .68fr) minmax(0, 1.36fr);
+  align-items: baseline;
+  gap: .3rem 1.5rem;
+  list-style: none;
+  padding: 1rem 1.65rem 1rem 0;
+}
+.study-topic > summary::-webkit-details-marker { display: none; }
+.study-topic > summary::after {
+  content: '';
+  position: absolute;
+  right: .35rem;
+  top: 1.3rem;
+  width: .44rem;
+  height: .44rem;
+  border: solid var(--teal, #17695c);
+  border-width: 0 1.75px 1.75px 0;
+  transform: rotate(45deg);
+}
+.study-topic[open] > summary::after { transform: rotate(225deg); top: 1.55rem; }
+.study-note-title { font-weight: 700; }
+.study-note-gist { color: var(--muted, #51655d); line-height: 1.45; }
+.study-note-content { padding: 0 1.7rem 1.15rem 0; max-width: 78ch; }
+.study-note-content p { margin: .45rem 0; }
+.study-equation {
+  margin: .7rem 0;
+  padding: .7rem .95rem;
+  border: 1px solid var(--formula-line, #cdcfc9);
+  border-radius: .4rem;
+  color: var(--formula-ink, #2a312e);
+  background: var(--formula-bg, #eaeae7);
+  font: 1.075rem/1.6 var(--serif, Georgia, serif);
+  overflow-wrap: anywhere;
+}
+.study-equation sub, .study-equation sup { font-size: .7em; line-height: 0; }
+.study-sources { margin-top: 2rem; }
+.study-sources h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0 0 .6rem; }
+.study-sources p, .study-reading { max-width: 78ch; }
+.study-source-links { margin: .85rem 0 1rem; }
+.study-reading ul { margin: .55rem 0; padding-left: 1.3rem; }
+.study-reading li + li { margin-top: .55rem; }
+
+@media (max-width: 650px) {
+  .study-heading { margin-bottom: 1.2rem; }
+  .study-topic > summary { grid-template-columns: 1fr; gap: .2rem; padding-block: .85rem; }
+  .study-quiz-bar select { min-width: 0; flex: 1 1 12rem; }
+  .study-score { margin-left: 0; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top" id="home"><div class="top-inner">
 <a class="brand" href="#home" aria-label="Probability Lab home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Probability Lab</a>
-<nav class="main-nav" aria-label="Main navigation"><a href="#experiments" data-nav="experiments">Experiments</a><a href="#explorer" data-nav="explorer">Compare</a><a href="#challenges" data-nav="challenges">Questions</a></nav>
+<nav class="main-nav" aria-label="Main navigation"><a href="#experiments" data-nav="experiments">Experiments</a><a href="#explorer" data-nav="explorer">Compare</a><a href="#challenges" data-nav="challenges">Questions</a><a href="#confidence" data-nav="confidence">Confidence intervals</a><a href="#downloads" data-nav="downloads">Downloads</a></nav>
 <div class="nav-tools"><button id="instructor-open" class="subtle"><span data-icon="instructor"></span><span>Instructor</span></button><button class="icon-button" id="theme" aria-label="Switch color theme"></button></div>
 </div></header>
 <div id="presentation"><aside id="lecture-side" aria-label="Lecture navigation"></aside><main id="content" tabindex="-1"></main></div>
@@ -2655,7 +2975,7 @@ window.addDiscreteQuestions = function(add) {
         function draw() {
             const options = bank.filter(q => filter === 'all' || q.module === filter), original = bank[open], mem = state(original), q = { ...original, ...mem.version };
             const tallies = options.filter(x => state(x).correct).length;
-            el.innerHTML = `<div class="${embedded ? 'ex-practice' : 'ex-page'}">${embedded ? '' : `<header class="ex-head"><h1>Try a question</h1></header>
+            el.innerHTML = `<div class="${embedded ? 'ex-practice' : 'ex-page'}">${embedded ? '' : `<header class="ex-head"><h1>Try a question</h1><a class="ci-switch" href="#exercises">Confidence interval exercises →</a></header>
         <label class="ex-topic-select">Topic <select data-topic-select>${Object.entries({all:"All topics",...modules}).map(([k,n])=>`<option value="${k}" ${filter===k?"selected":""}>${n}</option>`).join("")}</select></label>`}
         <div class="ex-q-layout ${embedded?'':'ex-q-compact'}"><div>${embedded?'':`<details data-question-menu ${listOpen?'open':''}><summary>Choose a question</summary>`}<div class="ex-card ex-q-list" role="group" aria-label="Choose a challenge">${options.map((item, i) => `<button data-q="${item.id}" aria-current="${item.id === open}"><span class="ex-q-num" aria-label="${state(item).correct ? 'Answered correctly' : 'Question ' + (i + 1)}">${state(item).correct ? '✓' : String(i + 1).padStart(2, '0')}</span><span>${item.title}<small>${item.kind}</small></span></button>`).join('')}</div>${embedded?'':'</details>'}<p class="ex-small" data-tally>${tallies} of ${options.length} answered correctly</p></div>
         <section class="ex-card ex-q-body" aria-label="Selected exercise"><div class="ex-eyebrow">${modules[q.module]} · ${q.kind}</div><h${embedded ? 3 : 2}>${q.title}</h${embedded ? 3 : 2}> ${q.id===firstCount.id?'<div class="ex-coin-row" aria-label="Tails, heads, tails"><b>Tails</b><b>Heads</b><b>Tails</b></div>':''}<p class="ex-question">${q.id===firstCount.id?'How many tails can you count?':q.question}</p>
@@ -4397,6 +4717,977 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
 })();
 
 
+/* confidence/ui.js */
+(function(){
+  'use strict';
+  const base='https://jtzach.github.io/Probability-Lab/';
+  function asset(relativePath){
+    return location.protocol === "file:" && !location.pathname.endsWith("/dist/index.html") ? new URL(relativePath,base).href : relativePath;
+  }
+  function intro(sentences,formula,meaning){
+    const first=sentences.slice(0,2).join(' '), last=sentences.slice(2).join(' ');
+    return `<section class="lesson-intro" aria-label="About this experiment"><div><p>${first}</p><p>${last}</p></div><details class="intro-formula" open><summary>Formula</summary><div class="intro-equation">${formula}</div><p class="intro-gloss">${meaning}</p></details></section>`;
+  }
+  const play='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.6v10.8l8.7-5.4Z"/></svg>';
+  const pause='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/></svg>';
+  function demo(root,{onStart,onTick,onFinish}={}){
+    const duration=45;
+    root.innerHTML=`<div class="demo-player"><button type="button" class="btn demo-button">${play}<span>Play 45 s demo</span></button><span class="demo-meter" aria-hidden="true" hidden><i></i></span><span class="demo-clock" hidden></span></div>`;
+    const btn=root.querySelector('button'), meter=root.querySelector('.demo-meter'), clock=root.querySelector('.demo-clock');
+    const fill=meter.firstElementChild;
+    let mode='ready',elapsed=0,startTime=0,frame=0,destroyed=false;
+    function drawState(){
+      btn.innerHTML=(mode==='running'?pause:play)+`<span>${{ready:'Play 45 s demo',running:'Pause demo',paused:'Resume demo',complete:'Replay demo'}[mode]}</span>`;
+      meter.hidden=clock.hidden=mode==='ready';
+      renderTime();
+    }
+    function renderTime(){
+      fill.style.width=`${elapsed/duration*100}%`;
+      clock.textContent=mode==='complete'?'45 / 45 s · Done':`${Math.floor(elapsed)} / 45 s`;
+    }
+    function draw(now){
+      if(mode!=='running'||destroyed)return;
+      const next=Math.min(duration,Math.max(elapsed,(now-startTime)/1000));
+      if(next-elapsed>=.1||next===duration){
+        const prev=elapsed;elapsed=next;
+        onTick?.(next,prev);
+        if(mode!=='running'||destroyed)return;
+        if(next===duration){mode='complete';drawState();onFinish?.();return;}
+        renderTime();
+      }
+      frame=requestAnimationFrame(draw);
+    }
+    function stopFrame(){if(frame)cancelAnimationFrame(frame);frame=0;}
+    function toggle(){
+      if(destroyed)return;
+      if(mode==='running'){stopFrame();mode='paused';drawState();return;}
+      if(mode!=='paused'){elapsed=0;onStart?.();onTick?.(0,-1);}
+      mode='running';startTime=performance.now()-elapsed*1000;drawState();frame=requestAnimationFrame(draw);
+    }
+    function visibility(){if(document.hidden&&mode==='running')toggle();}
+    function reset(){stopFrame();elapsed=0;mode='ready';drawState();}
+    btn.addEventListener('click',toggle);
+    document.addEventListener('visibilitychange',visibility);
+    return {reset,destroy(){destroyed=true;stopFrame();btn.removeEventListener('click',toggle);document.removeEventListener('visibilitychange',visibility);}};
+  }
+  window.OptUI={asset,intro,demo};
+})();
+
+
+/* confidence/coverage.js */
+(function () {
+  'use strict';
+  const target = 50000;
+  const z = {90: 1.644854, 95: 1.959964, 98: 2.326348, 99: 2.575829};
+  const money = value => '€' + Math.round(value).toLocaleString('en-US');
+  const short = value => '€' + +(value / 1000).toFixed(1) + 'k';
+
+  // Reuse the first n people in each survey so students can change one setting at a time.
+  function survey(id, n) {
+    let seed = (90 + Math.imul(id, 2654435761)) >>> 0;
+    function uniform() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return (seed + 0.5) / 4294967296;
+    }
+    let mean = 0, sumSquares = 0;
+    // Two exponential amounts plus a base income. The population mean is €50,000.
+    for (let j = 1; j <= n; j++) {
+      const income = 20000 - 15000 * Math.log(uniform() * uniform());
+      const diff = income - mean;
+      mean += diff / j;
+      sumSquares += diff * (income - mean);
+    }
+    const sd = n === 1 ? 0 : Math.sqrt(sumSquares / (n - 1));
+    return {mean, sd, se: sd / Math.sqrt(n)};
+  }
+
+  function intervalChart(rows, level) {
+    const latest = rows.slice(-20);
+    const extent = Math.max(20000, ...latest.map(row => Math.abs(row.mean - target) + z[level] * row.se));
+    const span = Math.ceil(extent / 5000) * 5000;
+    const x = v => 250 + (v - target) * 211 / span;
+    const marks = latest.reverse().map(({mean, se}, i) => {
+      const margin = z[level] * se;
+      const hit = Math.abs(mean - target) <= margin;
+      const y = 38 + i * 12;
+      const left = x(mean - margin), right = x(mean + margin);
+      return `<g stroke="var(--${hit ? 'teal' : 'orange'})" stroke-width="${i ? 2 : 3}" fill="var(--${hit ? 'teal' : 'orange'})">
+        <title>Survey ${rows.length - i} · ${money(mean - margin)} to ${money(mean + margin)} · ${hit ? 'covers' : 'misses'} ${money(target)}</title>
+        <path d="M${left} ${y}H${right}M${left} ${y-3}v6M${right} ${y-3}v6" fill="none"/>
+        <circle cx="${x(mean)}" cy="${y}" r="${i ? 3 : 4.5}" stroke="var(--panel)" stroke-width="1"/>
+        ${hit ? '' : `<path d="M476 ${y-3}l6 6m-6 0 6-6"/>`}
+      </g>`;
+    }).join('');
+    return `<svg viewBox="0 0 500 301" role="img" aria-label="The latest ${latest.length} intervals. Dots are survey averages. A cross marks each miss.">
+      <rect x="5" y="31" width="489" height="14" rx="4" fill="var(--soft)"/>
+      <path d="M39 28v247h422V28M144.5 28v247M355.5 28v247" fill="none" stroke="var(--grid)"/>
+      <path d="M250 23v253" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <g text-anchor="middle" fill="currentColor" font-size="15"><text x="250" y="16" font-weight="650">True mean · €50,000</text>
+      ${[-1, 0, 1].map(i => `<text x="${250+211*i}" y="295">${short(target + i*span)}</text>`).join('')}</g>
+      ${marks}</svg>`;
+  }
+
+  function histogram(n) {
+    const spread = 15000 * Math.sqrt(2 / n);
+    const left = n === 1 ? 0 : target - 4 * spread;
+    const right = n === 1 ? 160000 : target + 4 * spread;
+    const bins = Array(40).fill(0);
+    const fraction = value => (value - left) / (right - left);
+    for (let i = 0; i < 3000; i++) {
+      const index = Math.floor(fraction(survey(1000000 + i, n).mean) * bins.length);
+      if (index >= 0 && index < bins.length) bins[index]++;
+    }
+    const peak = Math.max(...bins);
+    const center = 35 + 380 * fraction(target);
+    const bars = bins.map((count, i) => {
+      const h = count / peak * 88;
+      return `<rect x="${35+9.5*i}" y="${100-h}" width="8.5" height="${h}" rx="1" />`;
+    }).join('');
+    return `<svg viewBox="0 0 450 130" role="img" aria-label="${n === 1 ? 'Individual incomes have a long right tail' : 'The distribution of sample means is roughly bell-shaped around €50,000'}">
+      <g fill="var(--teal)" opacity=".8">${bars}</g>
+      <path d="M35 100H415" stroke="var(--line)"/><path d="M${center} 4V101" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.8"/>
+      <g text-anchor="middle" fill="currentColor" font-size="15"><text x="35" y="121">${short(left)}</text><text x="${center}" y="121">€50k</text><text x="415" y="121">${short(right)}</text></g></svg>`;
+  }
+
+  function mount(el) {
+    el.innerHTML = `<div class="cov-lab">
+      <h1>Will the interval catch the mean?</h1>
+      ${OptUI.intro([
+        'Imagine a city like Munich where the <strong>average income is €50,000</strong>.',
+        'Each survey asks a random group of people what they earn.',
+        'The <strong>dot</strong> is their average, and the <strong>line</strong> is its confidence interval.',
+        'At 95% confidence, about 95 in 100 lines should cross the true mean over many surveys.'
+      ], 'Interval ≈ x̄ ± z × s / √n', 'Start at the sample average x̄. Go z standard errors in each direction. At 95%, z ≈ 1.96.')}
+      <div data-cov="demo"></div>
+      <div class="lesson-grid cov-grid">
+        <section class="panel">
+          <div class="panel-head"><h2>One line per survey</h2><span class="cov-small" data-cov="shown"></span></div>
+          <figure data-cov="chart"></figure>
+          <div class="cov-key"><span>● Covers €50,000</span><span>× Misses €50,000</span></div>
+          <p class="cov-small" data-cov="last"></p>
+        </section>
+        <section class="panel cov-actions">
+          <h2>Run the survey</h2>
+          <div class="cov-settings">
+            <label>People per survey<select data-cov="n">${[50,100,200,400].map(n=>`<option>${n}</option>`).join('')}</select></label>
+            <label>Confidence<select data-cov="level">${Object.keys(z).map(l=>`<option value="${l}">${l}%</option>`).join('')}</select></label>
+          </div>
+          <div class="controls">
+            <button class="btn primary" type="button" data-cov="one">Add a survey</button>
+            <button class="btn" type="button" data-cov="many">Add 100</button>
+            <button class="btn" type="button" data-cov="reset">Reset</button>
+          </div>
+          <div class="cov-score" role="status"><strong data-cov="count"></strong><span data-cov="rate"></span></div>
+          <p data-cov="hint"></p>
+          <details class="cov-details"><summary>Work out the newest interval</summary><div data-cov="work"></div></details>
+        </section>
+      </div>
+      <section class="panel cov-clt">
+        <h2>Why do averages bunch together?</h2>
+        <p>A few very high incomes stretch the first chart to the right. Average a group and those extremes have less influence. The <strong>central limit theorem</strong> explains why the averages form a bell as the group grows.</p>
+        <div class="lesson-grid">
+          <figure><h3>One person at a time</h3>${histogram(1)}<figcaption>Standard deviation (SD) measures how much incomes vary. Here it’s about <strong>€21,213</strong>.</figcaption></figure>
+          <figure><h3 data-cov="meansTitle"></h3><div data-cov="means"></div><figcaption data-cov="se"></figcaption></figure>
+        </div>
+        <p class="cov-small">Each chart shows 3,000 simulated draws in its own range. Taller bars mean more draws. The second chart zooms in on €50,000.</p>
+        <details class="cov-details"><summary>How do we estimate the average and the spread?</summary>
+          <p>Add all the incomes and divide by the number of people. This sample mean is an <strong>unbiased estimator</strong> of the population mean. Across random samples, its expected value is the true mean.</p>
+          <p>For the sample variance, square each distance from the sample mean, add them up and divide by n − 1. That correction makes the variance estimate unbiased for independent draws from the same population.</p>
+          <div class="intro-formula">x̄ = Σxᵢ / n &nbsp; · &nbsp; s² = Σ(xᵢ − x̄)² / (n − 1) &nbsp; · &nbsp; Var(x̄) = σ² / n</div>
+        </details>
+        <details class="cov-details"><summary>What changes with a small sample?</summary>
+          <p>For independent observations from a normal population with unknown spread, use <strong>Student’s t</strong> with n − 1 degrees of freedom. Estimating the spread adds uncertainty, so the interval is wider.</p>
+          <p>With 12 observations, the 95% multiplier is 2.201. As the sample grows it approaches 1.96. Strongly skewed data, like these incomes, can make small-sample intervals unreliable.</p>
+          <div class="intro-formula">95% interval for 12 observations = x̄ ± 2.201 × s / √12</div>
+        </details>
+        <details class="cov-details"><summary>What if we only ask in a wealthy district?</summary>
+          <p>A larger survey could still give too high an answer. A narrow interval can hide <strong>sampling bias</strong>. For a simple random sample, give every resident the same chance of being picked.</p>
+          <p>For a <strong>stratified sample</strong>, randomly choose people from every district and weight the district averages by population. A <strong>cluster sample</strong> might pick whole city blocks at random. A <strong>systematic sample</strong> might choose every tenth name after a random start. The interval here assumes independent random draws.</p>
+        </details>
+      </section>
+    </div>`;
+    const get = name => el.querySelector(`[data-cov="${name}"]`);
+    const size = get('n'), confidence = get('level');
+    let rows = [], lastN = 0;
+    function render(total, hint) {
+      const n = Number(size.value), level = Number(confidence.value);
+      if (lastN !== n) {
+        rows = [];
+        lastN = n;
+        get('meansTitle').textContent = 'Averages of ' + n + ' people';
+        get('means').innerHTML = histogram(n);
+        get('se').innerHTML = `Standard error (SE) measures how much averages vary. Here it’s about <strong>${money(15000 * Math.sqrt(2/n))}</strong>, the population SD divided by √${n}.`;
+      }
+      if (total < rows.length) rows.length = total;
+      while (rows.length < total) rows.push(survey(rows.length, n));
+      const hits = rows.filter(row => Math.abs(row.mean - target) <= z[level] * row.se).length;
+      get('chart').innerHTML = intervalChart(rows, level);
+      get('shown').textContent = 'Newest first · ' + Math.min(total,20) + ' shown';
+      get('count').textContent = `${hits} of ${total}`;
+      get('rate').textContent = `cover €50,000 (${+(100 * hits / total).toFixed(1)}%)`;
+      const {mean, sd, se} = rows.at(-1), margin = z[level] * se;
+      get('last').textContent = `Newest survey · ${money(mean)} average · ${money(mean-margin)} to ${money(mean+margin)}`;
+      get('work').innerHTML = `<p>Sample SD = ${money(sd)}. Divide by √${n} to estimate the standard error, ${money(se)}.</p>
+        <p>Margin ≈ ${z[level].toFixed(3)} × ${money(se)} ≈ <strong>${money(margin)}</strong>.</p>
+        <p>${money(mean)} ± ${money(margin)} gives <strong>${money(mean-margin)} to ${money(mean+margin)}</strong> after rounding.</p>
+        <p>We use the unrounded values and a large-sample approximation. A single interval either covers €50,000 or misses it. The confidence level describes the method over many surveys.</p>`;
+      get('hint').textContent = hint || `The true mean stays put. The newest interval ${Math.abs(mean-target) <= margin ? 'covers it' : 'misses it'}. The count includes all ${total} surveys.`;
+    }
+    function start(total) {
+      size.value = '100';
+      confidence.value = '95';
+      render(total, total === 1 ? 'One group, one average. Does the line reach €50,000?' : 'Change confidence to 99%. Watch the lines grow while the dots stay put.');
+    }
+    const scenes = [
+      [5, 20, 100, 95, 'Each new group puts its dot in a different place. The true average stays put.'],
+      [14, 100, 100, 95, 'A cross marks a miss. Count every survey, including the ones that scroll out of view.'],
+      [23, 100, 100, 99, 'Same people, wider lines. Higher confidence catches more of the misses.'],
+      [30, 100, 100, 95, 'Back at 95%. Look at the length of the lines before we ask more people.'],
+      [35, 100, 400, 95, 'Four times as many people per survey roughly halves the margin of error.'],
+      [40, 1000, 400, 95, 'Across many surveys, the share of lines covering €50,000 settles near 95%.']
+    ];
+    let scene = 0;
+    const demo = OptUI.demo(get('demo'), {
+      onStart() { scene = 0; start(1); },
+      onTick(time) {
+        while (scene < scenes.length && time >= scenes[scene][0]) {
+          const [at, total, n, level, hint] = scenes[scene];
+          const progress = Math.min(1, (time - at) / (scene === 0 ? 7 : 3));
+          const before = scene ? scenes[scene-1][1] : 1;
+          const count = Math.round(before + progress * (total - before));
+          if (count !== rows.length || +size.value !== n || +confidence.value !== level) {
+            size.value = String(n);
+            confidence.value = String(level);
+            render(count, hint);
+          }
+          if (progress < 1) break;
+          scene++;
+        }
+      }
+    });
+    get('one').onclick = () => { demo.reset(); render(rows.length + 1); };
+    get('many').onclick = () => { demo.reset(); render(rows.length + 100); };
+    get('reset').onclick = () => { demo.reset(); start(20); };
+    size.onchange = () => { demo.reset(); render(rows.length, 'More people usually give a narrower interval. Compare the spread of the averages below.'); };
+    confidence.onchange = () => { demo.reset(); render(rows.length, 'Same people, same dots. Higher confidence makes the lines wider.'); };
+    start(20);
+    return () => demo.destroy();
+  }
+  window.CoverageLab = {mount};
+})();
+
+
+/* confidence/normal.js */
+(() => {
+  'use strict';
+  // Integrate the normal density from 0 to z by Simpson's rule.
+  const density = z => Math.exp(-z*z/2) / Math.sqrt(2*Math.PI);
+  function leftArea(z) {
+    const step = z / 100;
+    let sum = density(0) + density(z);
+    for (let i = 1; i < 100; i++) sum += (i%2 ? 4 : 2) * density(i*step);
+    return 0.5 + step * sum / 3;
+  }
+  const levels = {90:1.644854,95:1.959964,98:2.326348,99:2.575829};
+  function mount(el) {
+    el.innerHTML = `<h1>How long will the trip take?</h1>` + OptUI.intro([
+      'Imagine trips that take <strong>20 minutes on average</strong>, with a standard deviation of 3 minutes.',
+      'The shaded area shows the <strong>share of trips</strong> in a time range.',
+      'Move the time limit to see how many trips finish before it.',
+      'Then compare one trip with the <strong>average of several trips</strong>.'
+    ], 'z = (x − μ) / σ', 'A z-score counts how many standard deviations a time is above or below the average.') + `
+    <div data-normal="demo"></div>
+    <div class="lesson-grid ci-normal">
+      <section class="panel">
+        <h2 data-normal="title"></h2>
+        <figure><div data-normal="plot"></div><figcaption data-normal="caption"></figcaption></figure>
+      </section>
+      <section class="panel">
+        <h2>What are we measuring?</h2>
+        <div class="controls" role="group" aria-label="View">
+        <button class="btn" data-view="below">Below a limit</button>
+        <button class="btn" data-view="middle">Middle range</button>
+        <button class="btn" data-view="mean">Sample mean</button></div>
+        <div data-normal="cut"><label for="limit-time">Time limit</label><output for="limit-time" data-normal="limit"></output>
+        <input type="range" id="limit-time" min="11" max="29" step=".1" value="24"></div>
+        <div class="controls" data-normal="percent"><label for="normal-level">Central area</label>
+        <select id="normal-level">${Object.keys(levels).map(v=>`<option value="${v}">${v}%</option>`).join('')}</select></div>
+        <div data-normal="trips"><label for="trip-count">Trips per sample</label><output for="trip-count" data-normal="size"></output>
+        <input type="range" id="trip-count" min="1" max="100" value="16"></div>
+        <div aria-live="polite"><p class="normal-result" data-normal="answer"></p>
+        <p data-normal="meaning"></p></div>
+        <p class="normal-calc" data-normal="calc"></p>
+        <button class="btn" data-normal="reset">Reset</button>
+      </section>
+    </div>`;
+    const get = key => el.querySelector(`[data-normal="${key}"]`);
+    const cut = el.querySelector('#limit-time'), size = el.querySelector('#trip-count'), level = el.querySelector('#normal-level');
+    const buttons = [...el.querySelectorAll('[data-view]')];
+    let mode = 'below';
+    level.value = '95';
+    function render() {
+      const below = mode === 'below', means = mode === 'mean';
+      const n = means ? Number(size.value) : 1;
+      const sd = 3 / Math.sqrt(n);
+      const z = below ? (Number(cut.value)-20)/3 : levels[level.value];
+      const high = 20 + sd*z, low = 20 - sd*z;
+      const percent = below ? (100*leftArea(z)).toFixed(2) : level.value;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.view===mode));
+      get('cut').hidden = !below;
+      get('percent').hidden = below;
+      get('trips').hidden = !means;
+      get('limit').textContent = high.toFixed(1) + ' min';
+      get('size').textContent = n;
+      get('title').textContent = below ? 'Finished by '+ Number(cut.value) +' minutes' :
+        means ? 'Averages of '+n+(n===1?' trip':' trips') : 'The middle '+percent+'% of trips';
+      get('answer').textContent = below ? percent+'%' : low.toFixed(2)+' – '+high.toFixed(2)+' min';
+      get('meaning').textContent = below ? 'About '+Math.round(leftArea(z)*1000)+' of every 1,000 trips take less than '+Number(cut.value)+' minutes.' :
+        means ? 'About '+percent+'% of sample averages fall here. The standard error is '+sd.toFixed(2)+' minutes.' :
+        'About '+((100-percent)/2)+'% of trips are shorter and '+((100-percent)/2)+'% are longer.';
+      get('calc').textContent = below ? 'z = ('+Number(cut.value)+' − 20) / 3 = '+z.toFixed(3) :
+        '20 ± '+z.toFixed(3)+' × '+(means ? '(3 / √'+n+')' : '3')+' minutes';
+      get('caption').textContent = below ? (Number(cut.value)===24 ?
+        'The slide rounds z to 1.33 and gets 90.83%. Using 4/3 gives 90.88%.' :
+        'The full curve represents all trips. The shaded area counts trips below your limit.') :
+        means ? 'Here we know the true mean. For a confidence interval, center this same margin on the average you observe, assuming independent normal trips and known SD.' :
+        'This range describes individual trips. Switch to Sample mean to see how averaging changes the spread.';
+      const x = minutes => 272 + (minutes-20)*19;
+      const y = t => 219 - 166*Math.exp(-t*t/2);
+      const curve = (a,b) => Array.from({length:201},(_,i)=>{
+        const t=a+(b-a)*i/200;
+        return x(20+t*sd).toFixed(2)+','+y(t).toFixed(2);
+      }).join(' ');
+      const start = below ? -4 : -z;
+      get('plot').innerHTML = `<svg viewBox="0 0 544 288" role="img" aria-label="${get('title').textContent}, ${get('answer').textContent}">
+        <path d="M44 219H500" stroke="var(--muted)"/>
+        <polygon points="${x(20+start*sd)},219 ${curve(start,z)} ${x(high)},219" fill="var(--teal)" opacity=".26"/>
+        <polyline points="${curve(-4,4)}" stroke="var(--teal)" fill="none" stroke-width="3"/>
+        <path d="M272 43V219" stroke="var(--muted)" stroke-dasharray="5 4"/>
+        <g stroke="var(--orange)" stroke-width="2">${(below?[high]:[low,high]).map(v=>`<path d="M${x(v)} 219V${Math.min(184,y(z))}"/>`).join('')}</g>
+        <g text-anchor="middle" fill="currentColor" font-size="17">
+        <text x="272" y="28" font-weight="600">${below?'Mean 20':percent+'% in the middle'}</text>
+        ${[8,11,14,17,20,23,26,29,32].map(v=>`<path d="M${x(v)} 219v6" stroke="currentColor"/><text x="${x(v)}" y="246">${v}</text>`).join('')}
+        <text x="272" y="277">${means?'Average time':'Trip time'} (minutes)</text></g>
+        ${below?`<text x="${x(high)}" y="${Math.min(184,y(z))-10}" fill="var(--orange)" text-anchor="middle" font-size="17" font-weight="bold">${Number(cut.value)}</text>`:''}
+      </svg>`;
+    }
+    function set(view='below',limit=24,count=16,area=95) {
+      mode=view;cut.value=limit;size.value=count;level.value=area;render();
+    }
+    let stage=-1;
+    const demo = OptUI.demo(get('demo'), {
+      onStart(){stage=-1;},
+      onTick(t){
+        const next=Math.floor(t/5);
+        if(next===stage)return;
+        stage=next;
+        if(stage<4) set('below',[16,20,22,24][stage]);
+        else if(stage<6) set('middle',24,1,stage===4?95:99);
+        else set('mean',24,[1,4,16,64][stage-6]);
+      }
+    });
+    for(const b of buttons) b.onclick=()=>{demo.reset();mode=b.dataset.view;render();};
+    for(const input of [cut,size,level]) input.oninput=()=>{demo.reset();render();};
+    get('reset').onclick=()=>{demo.reset();set();};
+    render();
+    return ()=>demo.destroy();
+  }
+  window.NormalLab={mount};
+})();
+
+
+/* confidence/cases.js */
+(() => {
+  'use strict';
+  const levels = {90:1.644854, 95:1.959964, 98:2.326348, 99:2.575829, 99.73:3};
+  const cases = [
+    {
+      label:'Travel time', title:'Did the new lights save time?',
+      intro:[
+        'Drivers took <strong>22.6 minutes</strong> on average before the traffic lights changed.',
+        'A different group took <strong>21.2 minutes</strong> afterward.',
+        'Subtract the second average from the first to find the <strong>time saved</strong>.',
+        'Move the second average and watch when the range of plausible savings touches zero.'
+      ],
+      formula:'SE = √(s₁² / n₁ + s₂² / n₂)',
+      gloss:'Each group adds some uncertainty. For two independent groups, use the difference in means ± z × SE.',
+      slider:'Average after the change', min:20, max:24, step:0.1, initial:21.2,
+      display:value=>value.toFixed(1)+' min', measure:'Minutes saved', unit:' min', digits:2
+    },
+    {
+      label:'Bicycle ownership', title:'How many people own a bike?',
+      intro:[
+        'We asked <strong>100 people</strong> if they owned a bicycle.',
+        'Each dot is one person and each filled dot means <strong>yes</strong>.',
+        'The sample gives us an estimate of the share of all people who own a bike.',
+        'The interval shows how much uncertainty comes with asking just one sample.'
+      ],
+      formula:'SE = √[p̂ (1 − p̂) / n]',
+      gloss:'Divide the yes votes by the sample size n to get p̂. The approximate interval is p̂ ± z × SE.',
+      slider:'Bike owners out of 100', min:20, max:80, step:1, initial:50,
+      display:value=>value+' people', measure:'Share who own a bike', unit:'%', digits:1
+    },
+    {
+      label:'Free public transport', title:'Who wants free public transport?',
+      intro:[
+        'We asked <strong>605 transit riders</strong> and <strong>195 car users</strong> if public transport should be free.',
+        'Compare the share who said yes in each group.',
+        'Subtract the car users’ share from the riders’ share to get the <strong>gap in percentage points</strong>.',
+        'If the interval includes zero, equal support is plausible.'
+      ],
+      formula:'SE = √[p̂₁ (1 − p̂₁) / n₁ + p̂₂ (1 − p̂₂) / n₂]',
+      gloss:'For two independent samples, estimate uncertainty using each group’s own share. The interval is the gap ± z × SE.',
+      slider:'Car users saying yes out of 195', min:30, max:165, step:1, initial:41,
+      display:value=>value+' people', measure:'Support gap in percentage points', unit:' pp', digits:1
+    }
+  ];
+
+  const fix = (value, digits) => value.toFixed(digits).replace('-', '−');
+  function bar(name, caption, width, value) {
+    return `<div class="case-bar"><div><strong>${name}</strong><b>${value}</b></div>
+      <div class="case-track"><i style="width:${width}%"></i></div><small>${caption}</small></div>`;
+  }
+  function calculate(index, x, z) {
+    if (index === 0) {
+      return {
+        estimate:22.6-x, se:Math.sqrt(2.1**2/50 + 1.8**2/60),
+        sample:bar('Before','50 trips · standard deviation 2.1 min',22.6/25*100,'22.6 min')+
+          bar('After','60 trips · standard deviation 1.8 min',x/25*100,x.toFixed(1)+' min'),
+        arithmetic:`22.6 − ${x.toFixed(1)} = ${fix(22.6-x,2)} min<br>SE = √(2.1² / 50 + 1.8² / 60) ≈ 0.377 min`,
+        note:'The interval describes the change in average travel time. Other changes, such as roadworks ending, could also affect the result.',
+        lower:'Trips appear to take longer.', higher:'Trips appear to be faster.', overlap:'The data are consistent with no change in average time.'
+      };
+    }
+    if (index === 1) {
+      const p = x/100;
+      return {
+        estimate:x, se:100*Math.sqrt(p*(1-p)/100),
+        sample:`<div class="case-dots" aria-hidden="true">${Array.from({length:100},(_,i)=>i<x?'<i class="yes"></i>':'<i></i>').join('')}</div>
+          <div class="case-key"><strong>● ${x} owners</strong><span>○ ${100-x} without a bike</span></div>`,
+        arithmetic:`p̂ = ${x} / 100 = ${p.toFixed(2)}<br>SE = √(${p.toFixed(2)} × ${(1-p).toFixed(2)} / 100) ≈ ${Math.sqrt(p*(1-p)/100).toFixed(4)}, or ${(100*Math.sqrt(p*(1-p)/100)).toFixed(3)} percentage points`,
+        note:'This normal approximation works well here because the random sample has plenty of both yes and no answers.',
+        lower:'The interval suggests fewer than half own a bike.', higher:'The interval suggests more than half own a bike.', overlap:'Half the population could plausibly own a bike.'
+      };
+    }
+    const a = 351/605, b = x/195, pooled = (351+x)/800;
+    const nullSE = Math.sqrt(pooled*(1-pooled)*(1/605+1/195));
+    const score = (a-b)/nullSE;
+    return {
+      estimate:100*(a-b), se:100*Math.sqrt(a*(1-a)/605+b*(1-b)/195),
+      sample:bar('Transit riders','351 of 605 said yes',a*100,(100*a).toFixed(1)+'%')+
+        bar('Car users',x+' of 195 said yes',b*100,(100*b).toFixed(1)+'%'),
+      arithmetic:`Gap = 100 × (351 / 605 − ${x} / 195) ≈ ${fix(100*(a-b),1)} percentage points`,
+      note:`<strong>Testing equal support.</strong> Under that assumption, pool the two groups. The shared estimate is ${351+x} / 800 = ${(pooled*100).toFixed(2)}%. The pooled SE is √[p̂(1 − p̂)(1/605 + 1/195)] ≈ ${(100*nullSE).toFixed(2)} percentage points. The absolute z-score is ${Math.abs(score).toFixed(3)}, ${Math.abs(score)>z?'above':'at or below'} the cutoff of ${z.toFixed(3)}. The two-sided test ${Math.abs(score)>z?'finds a significant difference.':'does not establish a difference.'} The interval above uses separate shares, so borderline results can differ.`,
+      lower:'Support appears higher among car users.', higher:'Support appears higher among transit riders.', overlap:'Equal support is plausible in this interval.'
+    };
+  }
+  function mount(el) {
+    el.innerHTML = `<div class="case-lab">
+      <div class="controls case-tabs" role="group" aria-label="Lecture example">
+        ${cases.map((item,i)=>`<button class="btn" data-case-id="${i}" type="button">${item.label}</button>`).join('')}
+      </div>
+      <h1></h1><div data-case="intro"></div>
+      <div data-case="demo"></div>
+      <div class="lesson-grid">
+        <section class="panel">
+          <div class="panel-head"><h2>Survey results</h2><button class="btn" data-case="reset" type="button">Reset</button></div>
+          <div data-case="sample"></div>
+          <div class="case-settings">
+            <div><label for="case-value" data-case="label"></label><output for="case-value" data-case="value"></output></div>
+            <input id="case-value" type="range">
+            <div><label for="case-level">Confidence level</label><select id="case-level">${Object.keys(levels).map(l=>`<option value="${l}">${l}%</option>`).join('')}</select></div>
+          </div>
+        </section>
+        <section class="panel">
+          <h2 data-case="measure"></h2>
+          <div data-case="result" aria-live="polite" aria-atomic="true"></div>
+          <details class="case-work"><summary>Show the calculation</summary><div data-case="work"></div></details>
+        </section>
+      </div>
+    </div>`;
+    const get = key=>el.querySelector(`[data-case="${key}"]`);
+    const slider = el.querySelector('#case-value'), level = el.querySelector('#case-level');
+    const buttons = [...el.querySelectorAll('[data-case-id]')];
+    let index, x;
+    function render() {
+      const item = cases[index], z = levels[level.value];
+      x = Number(slider.value);
+      const data = calculate(index,x,z);
+      const error = z*data.se, low = data.estimate-error, high = data.estimate+error;
+      const ref = index===1 ? 50 : 0;
+      const domain = index===1 ? 50 : index===0 ? 4 : 60;
+      const position = value=>50 + 46*(value-ref)/domain;
+      const fmt = v=>fix(v,item.digits)+item.unit;
+      const tick = v=>fix(v,0)+item.unit;
+      const message = low>ref ? data.higher : high<ref ? data.lower : data.overlap;
+      const reference = index===1 ? '50% · half' : '0 · no difference';
+      get('sample').innerHTML = data.sample;
+      get('value').textContent = item.display(x);
+      slider.setAttribute('aria-valuetext',item.display(x));
+      get('result').innerHTML = `<div class="case-range"><strong>${fmt(low)} to ${fmt(high)}</strong><span>${level.value}% confidence interval</span></div>
+        <div class="case-axis" aria-hidden="true">
+          <span class="case-ref">${reference}</span>
+          <div class="case-line" style="left:${position(low)}%;width:${position(high)-position(low)}%"><b></b></div>
+          <div class="case-extents"><span>${tick(ref-domain)}</span><span>${tick(ref+domain)}</span></div>
+        </div>
+        <p class="case-point">● Estimate <strong>${fmt(data.estimate)}</strong> ± ${fix(error,item.digits)}${index===1?' percentage points':item.unit}</p>
+        <p class="case-conclusion">${message}</p>`;
+      get('work').innerHTML = `<p>${data.arithmetic}</p>
+        <p>Margin of error ≈ ${z.toFixed(3)} × ${data.se.toFixed(3)} ≈ ${error.toFixed(2)} ${index===0?'minutes':'percentage points'}.</p>
+        <p>${data.note}</p>`;
+    }
+    function select(i) {
+      index = i;
+      const item = cases[i];
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      el.querySelector('h1').textContent = item.title;
+      el.querySelector('.panel h2').textContent = i===0?'Measured trips':'Survey results';
+      get('intro').innerHTML = window.OptUI.intro(item.intro,item.formula,item.gloss);
+      get('label').textContent = item.slider;
+      get('measure').textContent = item.measure;
+      el.querySelector('.case-work').open = false;
+      Object.assign(slider,{min:item.min,max:item.max,step:item.step,value:item.initial});
+      level.value = '95';
+      render();
+    }
+    const demo = window.OptUI.demo(get('demo'),{
+      onStart(){ select(index); },
+      onTick(t,previous) {
+        const item = cases[index];
+        const target = [22.6,70,113][index];
+        const fraction = t<7?0:t<16?(t-7)/9:t<29?1:t<38?(38-t)/9:0;
+        const confidence = t<4?'95':t<20?'99.73':t<27?'90':'95';
+        const step = item.step;
+        const next = Math.round((item.initial+(target-item.initial)*fraction)/step)*step;
+        if (Math.abs(x-next)>0.00001 || level.value!==confidence) {
+          slider.value = next;
+          level.value = confidence;
+          render();
+        }
+        if (previous<40 && t>=40) el.querySelector('.case-work').open = true;
+      }
+    });
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>{demo.reset();select(i);}));
+    get('reset').addEventListener('click',()=>{demo.reset();select(index);});
+    for (const control of [slider,level]) control.addEventListener('input',()=>{demo.reset();render();});
+    select(0);
+    return ()=>demo.destroy();
+  }
+  window.CasesLab = {mount};
+})();
+
+
+/* confidence/planner.js */
+(function () {
+  'use strict';
+  const trips = [[24,2],[24.3,3],[25.1,4],[26.3,6],[27.2,5],[27.9,4],[28.5,3],[29.2,3],[32.3,2]];
+  const pilotN = trips.reduce((n,[,count]) => n + count, 0);
+  const mean = trips.reduce((sum,[x,count]) => sum + count * x, 0) / pilotN;
+  const sd = Math.sqrt(trips.reduce((sum,[x,count]) => sum + count * (x - mean) ** 2, 0) / (pilotN - 1));
+  const modes = [['Car',40], ['Bus',35], ['Metro',25]];
+  const critical = {90:1.645, 95:1.96, 98:2.326, 99:2.576};
+  const fmt = n => n.toLocaleString('en-US');
+
+  function mount(el) {
+    const intro = window.OptUI.intro([
+      'How many trips should we time to know the <strong>average journey</strong> within half a minute?',
+      'Start with <strong>32 trips</strong> and use their spread to plan the next survey.',
+      'Drag the sample size until the whole line fits inside the shaded band.',
+      'Switch to <strong>commuters</strong> to try the same idea with percentages.'
+    ], 'n = (z × s / e)²', 'For an average, use the pilot spread s and the target margin e. The confidence level sets z. Always round the sample size up.');
+    el.innerHTML = `<div class="plan">
+      <h1>How many are enough?</h1>${intro}
+      <div data-plan="demo"></div>
+      <div class="plan-switch controls" role="group" aria-label="Choose an exercise">
+        <button class="btn" data-plan="trips">Travel time</button>
+        <button class="btn" data-plan="modes">Commuters</button>
+      </div>
+      <div class="lesson-grid">
+        <section class="panel plan-picture">
+          <h2 data-plan="title"></h2>
+          <p class="plan-caption" data-plan="caption"></p>
+          <figure data-plan="plot" aria-label="Projected intervals and target margins"></figure>
+          <div class="plan-legend"><span><i></i>Target band</span><span><b></b>Estimated interval</span></div>
+          <p class="plan-message" role="status" data-plan="message"></p>
+        </section>
+        <section class="panel plan-controls">
+          <div class="panel-head"><h2>Plan your sample</h2><button class="btn" data-plan="reset">Reset</button></div>
+          <label><span><span data-plan="unit"></span><output data-plan="sizeValue"></output></span>
+            <input type="range" data-plan="size" aria-label="Total sample size"></label>
+          <label><span>Target margin<output data-plan="targetValue"></output></span>
+            <input type="range" data-plan="target" aria-label="Target margin"></label>
+          <label class="plan-choice">Confidence
+            <select data-plan="level">${Object.keys(critical).map(l => `<option value="${l}">${l}%</option>`).join('')}</select>
+          </label>
+          <label class="plan-choice">Population
+            <select data-plan="population"><option value="0">Open-ended</option><option value="500">500</option><option value="1000">1,000</option><option value="5000">5,000</option></select>
+          </label>
+          <div class="plan-result"><div data-plan="result"></div>
+            <button class="btn primary" data-plan="fit">Use this size</button>
+          </div>
+        </section>
+      </div>
+      <details class="plan-work panel"><summary>See the pilot data and calculation</summary><div data-plan="work"></div></details>
+    </div>`;
+    const get = name => el.querySelector(`[data-plan="${name}"]`);
+    const equation = el.querySelector('.intro-equation');
+    const gloss = el.querySelector('.intro-gloss');
+    const meanGloss = gloss.textContent;
+    let survey, start, needed, planned, target, level, population;
+
+    function setup(isSurvey) {
+      survey = isSurvey;
+      start = survey ? 100 : pilotN;
+      planned = start;
+      target = survey ? 2 : 0.5;
+      level = 95;
+      population = 0;
+      get('trips').setAttribute('aria-pressed', String(!survey));
+      get('modes').setAttribute('aria-pressed', String(survey));
+      get('title').textContent = survey ? 'How do people travel?' : 'Average trip time';
+      get('caption').textContent = survey
+        ? '100 commuters chose car, bus or metro. Each line shows a separate interval for one share.'
+        : 'The 32 trips averaged 27.01 minutes. The dot marks that average. The line shows the uncertainty around it.';
+      get('unit').textContent = survey ? 'Total commuters' : 'Total trips';
+      Object.assign(get('target'), survey ? {min:1,max:10,step:0.5} : {min:0.1,max:1,step:0.05});
+      equation.textContent = survey ? 'n = (z / e)² × p(1 − p)' : 'n = (z × s / e)²';
+      gloss.textContent = survey
+        ? 'Use fractions for the share p and margin e. Two percentage points means e = 0.02. Round up each result and take the largest.'
+        : meanGloss;
+    }
+
+    function render(cue) {
+      const z = critical[level];
+      const unit = survey ? ' pp' : ' min';
+      const subject = survey ? 'commuters' : 'trips';
+      const correction = population ? Math.sqrt(1 - planned / population) : 1;
+      const rows = (survey ? modes : [['Mean',mean]]).map(([name,center]) => {
+        const spread = survey ? Math.sqrt(center * (100 - center)) : sd;
+        const margin = z * spread / Math.sqrt(planned) * correction;
+        const raw = (z * spread / target) ** 2;
+        const required = Math.ceil(population ? raw / (1 + raw / population) : raw);
+        return {name,center,margin,raw,required};
+      });
+      needed = Math.max(...rows.map(r => r.required));
+      const maxN = population || Math.max(planned, survey ? 3000 : 160, Math.ceil(needed * 1.2));
+      Object.assign(get('size'), {min:start,max:maxN,value:planned});
+      get('level').value = level;
+      get('target').value = target;
+      get('population').value = population;
+      get('sizeValue').textContent = fmt(planned);
+      get('targetValue').textContent = '±' + target + (survey ? ' percentage points' : ' min');
+      const half = survey ? 14 : 1.1;
+      const label = n => n.toFixed(2) + (survey ? '%' : ' min');
+      const band = width => `width:${100 * width / half}%`;
+      get('plot').innerHTML = rows.map(({name,center,margin,required}) => {
+        const fits = planned >= required;
+        const digits = Math.abs(margin - target) < 0.005 && margin !== 0 ? 4 : 2;
+        return `<div class="plan-row ${fits ? 'fits' : ''}">
+          <div class="plan-pair"><strong>${name} · ${label(center)}</strong><span>±${margin.toFixed(digits)}${unit}</span></div>
+          <div class="plan-axis" aria-hidden="true"><i style="${band(target)}"></i><b style="${band(margin)}"></b></div>
+          <div class="plan-pair plan-numbers"><span>${label(center-margin)} – ${label(center+margin)}</span><span>${fits ? 'Fits' : 'Too wide'}</span></div>
+        </div>`;
+      }).join('');
+      get('result').innerHTML = `<strong>${fmt(needed)} ${subject}</strong><span>${needed > start ? fmt(needed-start) + ' more than the pilot' : 'Pilot already large enough'}</span>`;
+      get('fit').disabled = planned === Math.max(start, needed);
+      const gap = needed - planned;
+      get('message').textContent = cue || (gap > 0
+        ? `Add ${fmt(gap)} more ${gap === 1 ? (survey ? 'commuter' : 'trip') : subject} to meet the target.`
+        : `The ${level}% ${survey ? 'intervals fit' : 'interval fits'} inside the target band.`) +
+        (survey ? ' Each margin is in percentage points (pp).' : ' The plan assumes a similar spread in future trips.');
+      const pilot = survey
+        ? '40 chose car, 35 bus and 25 metro. For each share, multiply its estimated standard error by z.'
+        : `<table><thead><tr><th>Minutes</th><th>Trips</th></tr></thead><tbody>${trips.map(([time,count])=>`<tr><td>${time.toFixed(1)}</td><td>${count}</td></tr>`).join('')}</tbody></table>
+          <p>864.4 minutes ÷ 32 trips = 27.0125 minutes. The sample standard deviation is 2.1109 minutes. Divide it by √32 for a standard error of 0.373 minutes.</p>`;
+      get('work').innerHTML = `<div>${pilot}</div><div>
+        <p>For ${level}% confidence, z = ${z}. ${population ? 'We sample without replacement from a fixed group of ' + fmt(population) + '. The lecture uses the correction √(1 − n/N) for the standard error. Divide the initial size n₀ by (1 + n₀/N) before rounding up.' : 'We treat the population as very large.'}</p>
+        <div class="plan-equations">${rows.map(r => `<div>${r.name} · ${survey ? `(${z} / ${target/100})² × ${r.center/100} × ${(100-r.center)/100}` : `(${z} × 2.1109 / ${target})²`} ≈ ${r.raw.toFixed(2)} → ${fmt(r.required)} ${subject}</div>`).join('')}</div>
+        <p>${survey ? 'One survey measures all three shares. Use the largest required size. The confidence level applies to each share separately. Joint coverage would need a different calculation.' : 'These are normal approximations. With the pilot’s 31 degrees of freedom, the 95% t multiplier is about 2.04. Using that fixed multiplier for a half-minute margin gives 75 trips.'}</p>
+        <p>These projections hold the pilot estimates fixed. New observations can change them. The original pilot can count toward the total if sampled the same way.</p>
+      </div>`;
+    }
+
+    const player = window.OptUI.demo(get('demo'), {
+      onStart() { setup(false); },
+      onTick(t, previous) {
+        if (Math.floor(t * 4) === Math.floor(previous * 4)) return;
+        const progress = (from, to) => Math.max(0,Math.min(1,(t - from) / (to - from)));
+        if (t < 23) {
+          planned = Math.round(32 + 37 * progress(5,12));
+          target = t < 16 ? 0.5 : 0.25;
+          render(t < 5 ? 'With 32 trips, the line sticks out on both sides. We want a margin of only half a minute.'
+            : t < 12 ? 'Add trips. Watch the line get shorter as our estimate becomes more precise.'
+            : t < 16 ? 'At 69 trips the line fits. That means 37 more trips than the pilot.'
+            : 'Halve the target margin. Now we need about four times as many trips.');
+        } else {
+          if (!survey) setup(true);
+          planned = Math.round(100 + 2205 * progress(28,39));
+          render(t < 28 ? 'Now ask 100 commuters how they travel. We want each share within two percentage points.'
+            : t < 39 ? 'All three lines shrink together. The car share needs the largest sample.'
+            : 'One survey of 2,305 commuters meets all three individual targets. Each person answers once.');
+        }
+      }
+    });
+    const change = action => { player.reset(); action(); render(); };
+    get('trips').onclick = () => change(() => setup(false));
+    get('modes').onclick = () => change(() => setup(true));
+    get('reset').onclick = () => change(() => setup(survey));
+    get('fit').onclick = () => change(() => { planned = Math.max(start,needed); });
+    get('size').oninput = event => change(() => { planned = Number(event.target.value); });
+    get('target').oninput = event => change(() => { target = Number(event.target.value); });
+    get('level').onchange = event => change(() => { level = Number(event.target.value); });
+    get('population').onchange = event => change(() => {
+      population = Number(event.target.value);
+      if (population) planned = Math.min(planned,population);
+    });
+    setup(false);
+    render();
+    return () => player.destroy();
+  }
+  window.PlannerLab = {mount};
+})();
+
+
+/* confidence/study.js */
+(() => {
+  'use strict';
+  const questions = [
+    {
+      name: 'Read a 95% interval',
+      prompt: 'You repeat the same random survey 1,000 times. What does 95% confidence mean when the method’s assumptions hold?',
+      choices: ['95% of people have the same income', 'About 950 intervals cover the true mean', 'Exactly 950 samples have the true mean'],
+      answer: 1, hint: 'Count how many intervals cross the line for the true mean.',
+      why: 'Each survey gives a different interval. The population mean stays fixed. Over many surveys about 95% of the intervals cover it.'
+    },
+    {
+      name: 'Pick a fair sample',
+      prompt: 'You want to know how everyone in Munich travels. Which sample gives every resident a chance to take part?',
+      choices: ['Random names from a complete resident list', 'The first 500 people at a bicycle rack', 'Only passengers on the morning train'],
+      answer: 0, hint: 'Who is missing from each list?',
+      why: 'Sampling randomly from all residents includes people who walk, drive or stay home. A larger survey at a bicycle rack still favors cyclists.'
+    },
+    {
+      name: 'Standard error',
+      prompt: 'Individual trip times have a standard deviation of 6 minutes. What is the standard error of the average of 36 independent trips?',
+      unit: 'minutes', answer: 1, hint: 'Divide 6 by the square root of 36.',
+      why: 'The trip times vary by about 6 minutes. The averages of 36 trips vary by about 6 ÷ √36 = 1 minute.'
+    },
+    {
+      name: 'Sample averages',
+      prompt: 'A few very high incomes stretch the income chart to the right. What usually happens to the chart of averages as each random sample grows?',
+      choices: ['It looks more and more uneven', 'Every income becomes equal', 'It looks more bell-shaped and gets narrower'],
+      answer: 2, hint: 'Think about what averaging does to unusually high values.',
+      why: 'With independent draws and finite variance, the central limit theorem explains the bell shape. The standard error shrinks as 1/√n.'
+    },
+    {
+      name: 'Confidence and width',
+      prompt: 'Keep the same sample. What happens when you switch from 95% to 99% confidence?',
+      choices: ['The interval gets wider', 'The interval gets narrower', 'The sample average changes'],
+      answer: 0, hint: 'A wider net can catch the true mean more often.',
+      why: 'The normal multiplier rises from about 1.96 to 2.58. The center stays put and both ends move farther out.'
+    },
+    {
+      name: 'Normal curve',
+      prompt: 'Trips follow a normal distribution with mean 20 minutes and SD 3. Roughly what share take less than 24 minutes?',
+      choices: ['41%', '91%', '95%'], answer: 1, hint: 'Include the whole left half of the curve.',
+      why: '24 is 1.33 standard deviations above 20. Add the 50% below the mean to about 41% between 20 and 24.'
+    },
+    {
+      name: 'Small samples',
+      prompt: 'You have 12 independent trips from a normal population. You estimate the SD from the trips. How many degrees of freedom does the one-sample t interval use?',
+      unit: 'degrees of freedom', answer: 11, hint: 'Use n − 1.',
+      why: 'Once you know the average and 11 trip times, the last time is fixed. That leaves 12 − 1 = 11 degrees of freedom.'
+    },
+    {
+      name: 'Traffic lights',
+      prompt: 'Trips averaged 22.6 minutes before the change and 21.2 after it. The standard error of the difference is 0.377. Which is the approximate 95% interval for minutes saved?',
+      choices: ['−0.74 to 0.74', '1.02 to 1.78', '0.66 to 2.14'], answer: 2, hint: 'Center on 22.6 − 21.2 and add and subtract 1.96 × 0.377.',
+      why: 'The estimated saving is 1.4 minutes. The margin is 0.74. The interval lies above zero, so the data support a reduction. Other changes could also explain it.'
+    },
+    {
+      name: 'Bicycle ownership',
+      prompt: '50 of 100 people own a bike. Using the normal approximation, what is the 95% margin of error in percentage points?',
+      unit: 'percentage points', answer: 9.8, hint: 'Use 1.96 × √(0.5 × 0.5 ÷ 100), then multiply by 100.',
+      why: 'The standard error is 5 percentage points. The margin is 1.96 × 5 = 9.8 points, giving a range from 40.2% to 59.8%.'
+    },
+    {
+      name: 'Free public transport',
+      prompt: '351 of 605 transit riders and 41 of 195 drivers support free transit. If the two groups have the same underlying support, what pooled percentage do we use in the test?',
+      unit: 'percent', answer: 49, hint: 'Add the yes votes, then divide by all 800 people.',
+      why: '392 of 800 answered yes, or 49%. We use this common proportion to test equality. The observed shares differ by about 37 percentage points.'
+    },
+    {
+      name: 'Probe trips',
+      prompt: 'You have 32 trips. The pilot SD is 2.11 minutes. Using z = 1.96, how many more trips do you need for a margin of 0.5 minutes?',
+      unit: 'additional trips', answer: 37, hint: 'Round (1.96 × 2.11 ÷ 0.5)² up, then subtract 32.',
+      why: 'The calculation gives 68.41 trips. Round up to 69 total. With 32 already recorded under the same conditions, you need 37 more.'
+    },
+    {
+      name: 'Travel modes',
+      prompt: '40% drive, 35% take the bus and 25% take the metro. Which share needs the largest sample for a 95% margin of ±2 percentage points per mode?',
+      choices: ['Bus', 'Car', 'Metro'], answer: 1, hint: 'The proportion nearest 50% has the biggest p(1 − p).',
+      why: 'For cars, 1.96² × 0.40 × 0.60 ÷ 0.02² = 2,304.96. Round up to 2,305 people. This gives each share its own 95% interval.'
+    }
+  ];
+  function downloads(el) {
+    const files = [
+      ['Confidence intervals & sample size', 'confidence-intervals.pdf', '48 slides · Based on the lecture by Vishal Mahajan', 'confidence', 'Explore intervals'],
+      ['Important Distributions I', 'distributions-I.pdf', 'Discrete random variables', 'lab/discrete', 'Explore counts'],
+      ['Important Distributions II', 'distributions-II.pdf', 'Continuous random variables', 'lab/normal', 'Explore measurements'],
+    ];
+    const download = (file, title, type) => `<a class="btn" data-study-file="materials/${file}" href="${OptUI.asset('materials/'+file)}" download="${title} - Ioannis Tzachristas.${file.split('.').pop()}" aria-label="Download ${title} ${type}">↓ ${type}</a>`;
+    el.innerHTML = `<h1>Lecture downloads</h1><p class="ci-credit">Ioannis Tzachristas · Technical University of Munich</p>
+      <div class="ci-library">${files.map(([title,file,description,route,label]) => `<section class="panel">
+        <div><h2>${title}</h2><p>${description}</p><a href="#${route}">${label} →</a></div>
+        <div class="controls">${download(file,title,'PDF')}</div>
+      </section>`).join('')}</div>`;
+  }
+
+  const attempts = questions.map(() => ({ value: '', status: '', explanation: false }));
+  let current = 0;
+  function exercises(el) {
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    el.innerHTML = `
+      <section class="study-page study-practice">
+        <header class="study-heading"><h1>Confidence interval exercises</h1>
+        <a class="ci-switch" href="#challenges">Distribution questions →</a></header>
+        <div class="study-quiz panel">
+          <div class="study-quiz-bar">
+            <label for="study-question">Question</label>
+            <select id="study-question" data-study-select>
+              ${questions.map((q, i) => `<option value="${i}">${i + 1}. ${q.name}</option>`).join('')}
+            </select>
+            <span class="study-score" data-study-score></span>
+          </div>
+          <div class="study-question-body" data-study-body></div>
+        </div>
+      </section>`;
+    const select = el.querySelector('[data-study-select]');
+    const body = el.querySelector('[data-study-body]');
+    const score = el.querySelector('[data-study-score]');
+
+    function updateStatus() {
+      const { status } = attempts[current];
+      const q = questions[current];
+      const feedback = body.querySelector('[data-study-feedback]');
+      feedback.textContent = status === 'correct' ? 'Correct.' :
+        status === 'retry' ? 'Try again. ' + q.hint :
+        status === 'empty' ? (q.choices ? 'Choose an answer first.' : 'Enter a number first.') : '';
+      feedback.dataset.state = status;
+      const solved = attempts.filter(item => item.status === 'correct').length;
+      score.textContent = `${solved} of ${questions.length} solved`;
+    }
+
+    function showQuestion(index, focus) {
+      current = index;
+      select.value = String(index);
+      const q = questions[index];
+      const attempt = attempts[index];
+      const fields = q.choices
+        ? `<div class="study-choices" role="radiogroup" aria-labelledby="study-prompt">
+            ${q.choices.map((choice, i) => `<label class="study-choice"><input type="radio" name="study-answer" value="${i}"><span>${choice}</span></label>`).join('')}
+          </div>`
+        : `<label class="study-number">
+             <span>Answer in ${q.unit}</span>
+             <input name="study-answer" type="number" step="any" inputmode="decimal" autocomplete="off" aria-describedby="study-prompt">
+           </label>`;
+      body.innerHTML = `
+        <form data-study-form novalidate>
+          <h2 tabindex="-1" id="study-prompt">${q.prompt}</h2>
+          ${fields}
+          <div class="study-check-row"><button type="submit" class="btn primary">Check answer</button>
+            <span data-study-feedback aria-live="polite"></span></div>
+        </form>
+        <details class="study-explain"><summary>Show explanation</summary><p>${q.why}</p></details>
+        <nav class="study-pagination" aria-label="Practice questions">
+          <button type="button" class="btn" data-study-prev ${index === 0 ? 'disabled' : ''}>Previous</button>
+          <button type="button" class="btn" data-study-next>${index + 1 === questions.length ? 'First question' : 'Next question'}</button>
+        </nav>`;
+      const inputs = body.querySelectorAll('input');
+      if (q.choices) inputs.forEach(input => { input.checked = input.value === attempt.value; });
+      else inputs[0].value = attempt.value;
+      body.querySelector('details').open = attempt.explanation;
+      updateStatus();
+      if (focus) body.querySelector('h2').focus({ preventScroll: true });
+    }
+
+    select.addEventListener('change', () => showQuestion(Number(select.value), true), { signal });
+    body.addEventListener('input', event => {
+      if (event.target.name !== 'study-answer') return;
+      const attempt = attempts[current];
+      attempt.value = event.target.value;
+      attempt.status = '';
+      updateStatus();
+    }, { signal });
+    body.addEventListener('submit', event => {
+      event.preventDefault();
+      const candidate = new FormData(event.target).get('study-answer');
+      const attempt = attempts[current];
+      attempt.value = candidate === null ? '' : String(candidate).trim();
+      attempt.status = !attempt.value ? 'empty' :
+        Number(attempt.value) === questions[current].answer ? 'correct' : 'retry';
+      updateStatus();
+    }, { signal });
+    body.addEventListener('click', event => {
+      if (event.target.closest('[data-study-next]')) showQuestion((current + 1) % questions.length, true);
+      if (event.target.closest('[data-study-prev]') && current > 0) showQuestion(current - 1, true);
+    }, { signal });
+    body.addEventListener('toggle', event => {
+      if (body.contains(event.target) && event.target.matches('details')) {
+        attempts[current].explanation = event.target.open;
+      }
+    }, { capture: true, signal });
+    showQuestion(current, false);
+    return () => listeners.abort();
+  }
+  window.CIStudy = {mount: exercises, downloads};
+})();
+
+
+/* confidence/routes.js */
+(() => {
+  'use strict';
+  const pages = {};
+  const lessons = [
+    ['confidence', 'Sampling', window.CoverageLab],
+    ['normal', 'Normal curve', window.NormalLab],
+    ['cases', 'Transport examples', window.CasesLab],
+    ['planner', 'Sample size', window.PlannerLab],
+    ['exercises', 'Exercises', window.CIStudy]
+  ];
+  for (const [index, [id, title, module]] of lessons.entries()) {
+    pages[id] = [title + ' · Confidence intervals', slot => {
+      const next = lessons[index + 1];
+      slot.innerHTML = `<nav class="ci-tabs" aria-label="Confidence intervals">
+        ${lessons.map(([route,label]) => `<a href="#${route}" ${route===id?'aria-current="page"':''}>${label}</a>`).join('')}
+      </nav><div class="ci-body"></div><div class="ci-actions">
+        <a download="Confidence intervals - Ioannis Tzachristas.pdf" href="${OptUI.asset('materials/confidence-intervals.pdf')}">Download lecture PDF</a>
+        ${next ? `<a class="btn primary" href="#${next[0]}">Next · ${next[1]} →</a>` : '<a class="btn" href="#confidence">Back to sampling</a>'}
+      </div>`;
+      return module.mount(slot.querySelector('.ci-body'),id);
+    }];
+  }
+  pages.downloads = ['Lecture downloads · Probability Lab', slot => CIStudy.downloads(slot)];
+
+  let cleanup, frame;
+  window.IntervalLab = {
+    has: page => Object.hasOwn(pages, page),
+    dispose() {
+      cancelAnimationFrame(frame);
+      cleanup?.();
+      cleanup = null;
+    },
+    mount(el, page, demo) {
+      el.innerHTML = '<div class="stats-lab"></div>';
+      document.title = pages[page][0] + (page === 'downloads' ? '' : ' · Probability Lab');
+      cleanup = pages[page][1](el.firstElementChild);
+      if (demo) frame = requestAnimationFrame(() => el.querySelector('.demo-button')?.click());
+    }
+  };
+})();
+
+
 /* shell.js */
 (function () {
     "use strict";
@@ -4512,7 +5803,14 @@ return `<svg aria-hidden="true" viewBox="0 0 360 98" preserveAspectRatio="xMidYM
           <div class="hero-figure"><div class="hero-fig-head"><strong>Where did it land?</strong><span id="hero-count"></span></div>
           <canvas id="hero-canvas" role="img" aria-label="Each ball bounces left or right. Each dot in a bin is one ball."></canvas>
           <div class="hero-fig-foot"><span id="hero-result" aria-live="polite"></span><a href="#lab/normal/demo">${icon('play')}45 s demo</a></div></div></div></section>
-          <section id="experiments" class="catalog"><div class="catalog-head"><h2>Experiments</h2><div class="chips" aria-label="Filter experiments">${['All','Discrete','Continuous','Practice'].map(x=>`<button class="chip" data-filter="${x}">${x}</button>`).join('')}</div></div><div id="cards"></div></section>`;
+          <section class="ci-feature" aria-label="Confidence intervals">
+      <svg viewBox="0 0 185 92" aria-hidden="true"><path d="M99 3v86" stroke="currentColor" stroke-dasharray="4 3"/>
+      ${[84,110,93,52,120,94].map((x,i)=>`<g transform="translate(${x} ${11+i*14})" fill="${i===3?'var(--orange)':'var(--teal)'}"><rect x="-31" y="-1" width="62" height="2"/><circle r="4"/></g>`).join('')}</svg>
+      <div><h2><a href="#confidence">Confidence intervals</a></h2>
+      <p>Ask 100 people. Ask another 100. How often does your interval catch the true average?</p></div>
+      <div class="controls"><a class="btn primary" href="#confidence">Try it →</a><a class="btn" href="#exercises">Exercises</a></div>
+    </section>
+<section id="experiments" class="catalog"><div class="catalog-head"><h2>Experiments</h2><div class="chips" aria-label="Filter experiments">${['All','Discrete','Continuous','Practice'].map(x=>`<button class="chip" data-filter="${x}">${x}</button>`).join('')}</div></div><div id="cards"></div></section>`;
         function filter() {
             document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === experimentsFilter));
             const groups=['Discrete','Continuous','Practice'].filter(group=>experimentsFilter==='All'||group===experimentsFilter);
@@ -4607,7 +5905,7 @@ return ()=>{cancelAnimationFrame(raf);observer.disconnect()};
 }
     function side() {
         document.body.classList.toggle('instructor', config.instructor);
-        $('#lecture-side').innerHTML = `<button class="btn side-toggle" style="display:none">Lecture navigation</button><div class="side-body"><p class="eyebrow">Lecture navigation</p>${cards.map(c => `<a href="${link(c[0])}" ${current === c[0] ? 'aria-current="page"' : ''}>${c[3]}</a>`).join('')}<p class="eyebrow">Lecture flow</p>${sections.map((s, i) => `<div class="small">${s[0]} · ${config.times[i]} min</div>`).join('')}</div>`;
+        $('#lecture-side').innerHTML = `<button class="btn side-toggle" style="display:none">Lecture navigation</button><div class="side-body"><p class="eyebrow">Lecture navigation</p>${cards.map(c => `<a href="${link(c[0])}" ${current === c[0] ? 'aria-current="page"' : ''}>${c[3]}</a>`).join('')}<a href="#confidence">Confidence intervals</a><a href="#exercises">Interval exercises</a><a href="#downloads">Downloads</a><p class="eyebrow">Lecture flow</p>${sections.map((s, i) => `<div class="small">${s[0]} · ${config.times[i]} min</div>`).join('')}</div>`;
         $('.side-toggle').onclick = () => $('#lecture-side').classList.toggle('open');
     }
     function setupDialog() {
@@ -4666,13 +5964,14 @@ return ()=>{cancelAnimationFrame(raf);observer.disconnect()};
         }
         stopHero();
         stopHero = () => { };
+        IntervalLab.dispose();
         window.LabRun?.dispose();
         window.DiscreteLab?.dispose();
         window.DiscreteExplorer?.dispose();
         window.LabExtras?.dispose();
         const parts = location.hash.slice(1).split('/'), page = parts[0] || 'home';
         current = page === 'lab' ? parts[1] : page;
-        const nav = page === 'explorer' || page === 'challenges' ? page : 'experiments';
+        const nav = IntervalLab.has(page) ? (page === 'downloads' ? page : 'confidence') : page === 'explorer' || page === 'challenges' ? page : 'experiments';
         document.querySelectorAll('[data-nav]').forEach(a => {
             if (a.dataset.nav === nav)
                 a.setAttribute('aria-current', 'page');
@@ -4682,6 +5981,10 @@ return ()=>{cancelAnimationFrame(raf);observer.disconnect()};
         side();
         window.scrollTo({ top: 0, behavior: 'instant' });
         const el = $('#content');
+        if (IntervalLab.has(page)) {
+            IntervalLab.mount(el, page, parts[1] === 'demo');
+            return;
+        }
         if (page === 'explorer' && parts[1] === 'discrete')
             DiscreteExplorer.mount(el);
         else if (page === 'explorer')
