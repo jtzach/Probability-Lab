@@ -515,6 +515,14 @@ main{padding:0 clamp(20px,4vw,60px) 3rem;min-height:70vh;outline:0}h1,h2,h3,h4,p
 .cov-clt .lesson-grid { align-items:stretch; }
 .cov-clt svg { margin-block:.6rem; }
 .cov-clt figcaption strong { color:var(--ink); }
+.cov-trips { margin-top:18px; }
+.stats-lab .cov-trips>p { margin-top:.85rem; max-width:95ch; }
+.cov-trips .lesson-grid { margin-top:1.1rem; align-items:start; gap:clamp(1rem,3vw,2.5rem); }
+.stats-lab .cov-trips .lesson-grid>div:first-child p+p { margin-top:.9rem; }
+.cov-trips figure { text-align:center; font-variant-numeric:tabular-nums; }
+.cov-trips figure svg { max-width:440px; margin:.8rem auto 0; }
+.cov-trip-math { margin-top:1rem; background:var(--formula-bg); color:var(--formula-ink); padding:.7rem; border-radius:7px; }
+.cov-trip-bounds { font:400 clamp(1.4rem,2.2vw,2rem)/1.12 var(--serif); color:var(--teal); }
 @media (max-width:520px) {
   .cov-key { font-size:.82rem; gap:.3rem .65rem; }
   .cov-settings { gap:.6rem; }
@@ -4849,6 +4857,41 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
       <g text-anchor="middle" fill="currentColor" font-size="15"><text x="35" y="121">${short(left)}</text><text x="${center}" y="121">€50k</text><text x="415" y="121">${short(right)}</text></g></svg>`;
   }
 
+  function tripExample(get) {
+    const trips = get('tripN'), confidence = get('tripLevel');
+    function update() {
+      const n = Number(trips.value), level = Number(confidence.value);
+      const se = 6 / Math.sqrt(n);
+      const multiplier = z[level].toFixed(2);
+      const margin = z[level] * se;
+      const lower = (20 - margin).toFixed(2), upper = (20 + margin).toFixed(2);
+      // Keep the axis fixed so a shorter line always means a narrower interval.
+      const left = 210 - 60 * margin, right = 210 + 60 * margin;
+      get('tripResult').innerHTML = `
+        <div class="cov-trip-math">
+          <p>Estimated SE = 6 ÷ √${n} = <strong>${se} min</strong></p>
+          <p>Margin of error ≈ ${multiplier} × ${se} = <strong>${margin.toFixed(2)} min</strong></p>
+        </div>
+        <svg viewBox="0 0 420 116" aria-hidden="true">
+          <path d="M30 65H390M30 60v10M390 60v10" stroke="var(--muted)"/>
+          <path d="M${left} 65H${right}M${left} 56v18M${right} 56v18" stroke="var(--teal)" stroke-width="4"/>
+          <circle cx="210" cy="65" r="7" fill="var(--orange)" stroke="var(--panel)" stroke-width="2"/>
+          <g font-size="17" text-anchor="middle" fill="var(--teal)" font-weight="600">
+            <text x="${left}" y="47">${lower}</text><text x="${right}" y="47">${upper}</text>
+            <text x="210" y="20" fill="currentColor">20 min</text>
+          </g>
+          <g font-size="15" fill="var(--muted)" text-anchor="middle">
+            <text x="30" y="96">17</text><text x="390" y="96">23</text><text x="210" y="96">Minutes</text>
+          </g>
+        </svg>
+        <p><strong>${level}% confidence interval</strong> for the true average trip time</p>
+        <p class="cov-trip-bounds">${lower} to ${upper} minutes</p>`;
+      get('tripExplain').textContent = `Why ${multiplier}? The middle ${level}% of the standard normal curve lies between −${multiplier} and +${multiplier}. That leaves ${(100-level)/2}% in each tail. Over many samples, roughly ${level} in 100 intervals should include the true average.`;
+    }
+    trips.onchange = confidence.onchange = update;
+    update();
+  }
+
   function mount(el) {
     el.innerHTML = `<div class="cov-lab">
       <h1>Will the interval catch the mean?</h1>
@@ -4857,7 +4900,7 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
         'Each survey asks a random group of people what they earn.',
         'The <strong>dot</strong> is their average, and the <strong>line</strong> is its confidence interval.',
         'At 95% confidence, about 95 in 100 lines should cross the true mean over many surveys.'
-      ], 'Interval ≈ x̄ ± z × s / √n', 'Start at the sample average x̄. Go z standard errors in each direction. At 95%, z ≈ 1.96.')}
+      ], 'Interval ≈ sample mean ± z × SE', 'The standard error (SE) tells us how much survey averages tend to vary. The multiplier z tells us how many SEs to go each way.')}
       <div data-cov="demo"></div>
       <div class="lesson-grid cov-grid">
         <section class="panel">
@@ -4882,6 +4925,26 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
           <details class="cov-details"><summary>Work out the newest interval</summary><div data-cov="work"></div></details>
         </section>
       </div>
+      <section class="panel cov-trips">
+        <h2>How far should the line reach?</h2>
+        <p>Imagine timing independent trips on one route. Keep the <strong>average at 20 minutes</strong> and the <strong>standard deviation at 6 minutes</strong>. Change one setting at a time.</p>
+        <div class="lesson-grid">
+          <div>
+            <p><strong>Standard deviation (SD)</strong> describes how much individual trips vary. A 14-minute trip and a 26-minute trip each sit one SD from the average.</p>
+            <p><strong>Standard error (SE)</strong> describes how much the average would vary if you timed a fresh group of trips again and again. Four times as many trips cuts the SE in half.</p>
+            <p><strong>The confidence interval coefficient (z)</strong> tells you how many standard errors to go left and right from the average. Higher confidence calls for a longer line.</p>
+            <p><strong>The margin of error</strong> is the distance from the dot to either end. The whole line is the <strong>confidence interval</strong>, a range of plausible values for the true average.</p>
+          </div>
+          <div>
+            <div class="cov-settings">
+              <label>Trips per sample<select data-cov="tripN"><option>36</option><option>144</option></select></label>
+              <label>Confidence level<select data-cov="tripLevel"><option value="95">95%</option><option value="99">99%</option></select></label>
+            </div>
+            <figure data-cov="tripResult" aria-live="polite"></figure>
+          </div>
+        </div>
+        <p class="cov-small" data-cov="tripExplain"></p>
+      </section>
       <section class="panel cov-clt">
         <h2>Why do averages bunch together?</h2>
         <p>A few very high incomes stretch the first chart to the right. Average a group and those extremes have less influence. The <strong>central limit theorem</strong> explains why the averages form a bell as the group grows.</p>
@@ -4907,6 +4970,7 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
       </section>
     </div>`;
     const get = name => el.querySelector(`[data-cov="${name}"]`);
+    tripExample(get);
     const size = get('n'), confidence = get('level');
     let rows = [], lastN = 0;
     function render(total, hint) {
