@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="A hands-on probability laboratory for discrete and continuous random variables, with guided experiments, confidence intervals, a distribution explorer and classroom challenges.">
+<meta name="description" content="A hands-on probability laboratory for discrete and continuous random variables, with guided experiments, confidence intervals, hypothesis tests, a distribution explorer and classroom challenges.">
 <title>Probability in the Real World · Probability Lab</title>
 <style>:root{color-scheme:light;--paper:#f6f6ef;--panel:#fffefa;--ink:#183934;--muted:#51655d;--teal:#17695c;--tint:#e9efe5;--orange:#cf6432;--line:#cfd6cb;--grid:#dce2d6;--soft:#f2f4ec;--on-teal:white;--serif:"Baskervville","Iowan Old Style",Georgia,serif;--sans:"Inter","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;--w:1280px}
 :root.dark{color-scheme:dark;--paper:#15251f;--panel:#1b3029;--ink:#eef3e5;--muted:#b4c5b8;--teal:#88d2b7;--tint:#253c31;--orange:#ffa575;--line:#42574b;--grid:#344b40;--soft:#20372c;--on-teal:#102f24}
@@ -485,8 +485,8 @@ main{padding:0 clamp(20px,4vw,60px) 3rem;min-height:70vh;outline:0}h1,h2,h3,h4,p
 .ci-feature p{margin-bottom:0}
 .stats-lab .ci-library p{margin:.45rem 0}
 .stats-lab .ci-credit{margin-top:.65rem}
-.main-nav a{white-space:nowrap}
-@media(max-width:1100px){.top-inner{flex-wrap:wrap;gap:0;min-height:0;padding-top:10px}.main-nav{order:3;flex:0 0 100%;margin-top:6px;justify-content:space-between}.main-nav a{padding:.55rem 0}}
+.main-nav a{white-space:nowrap}.main-nav{flex-wrap:wrap}.ci-links{display:flex;gap:.45rem 1.15rem;flex-wrap:wrap}
+@media(max-width:1230px){.top-inner{flex-wrap:wrap;gap:0;min-height:0;padding-top:10px}.main-nav{order:3;flex:0 0 100%;margin-top:6px;justify-content:space-between}.main-nav a{padding:.55rem 0}}
 @media(max-width:640px){.main-nav{display:flex;gap:0 1rem;flex-wrap:wrap;justify-content:center}.main-nav a{font-size:.85rem;min-height:32px;padding:.4rem 0}.ci-tabs{gap:3px}.ci-tabs a{font-size:.82rem;padding:.42rem .48rem}.ci-feature>svg{display:none}.ci-actions{align-items:flex-start;flex-direction:column}.ci-normal .btn{font-size:.83rem;padding:.5rem .65rem}}
 .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.stats-lab .panel{padding:clamp(15px,2vw,27px);border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}.stats-lab .panel-head,.stats-lab .controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.stats-lab .panel-head{justify-content:space-between;margin-bottom:12px}.stats-lab .panel h2{font-size:clamp(1.25rem,2vw,1.65rem)}.stats-lab .intro-gloss{font-size:.87rem;line-height:1.42;margin-top:.28rem}.demo-player{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin:.75rem 0 1.1rem}.demo-player .demo-button{font-size:.9rem}.demo-player svg{width:14px;height:14px}.demo-meter{width:clamp(62px,13vw,130px);height:5px;border-radius:4px;background:var(--line);overflow:hidden}.demo-meter i{display:block;width:0;height:100%;background:var(--teal)}.demo-clock{font:600 .77rem/1.2 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}.demo-player [hidden], [hidden]{display:none!important}
 .stats-lab .lesson-intro{margin:1.15rem 0}
@@ -772,13 +772,207 @@ main{padding:0 clamp(20px,4vw,60px) 3rem;min-height:70vh;outline:0}h1,h2,h3,h4,p
   .study-quiz-bar select { min-width: 0; flex: 1 1 12rem; }
   .study-score { margin-left: 0; }
 }
+
+.hyp-f .hf-player{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;margin:.5rem 0 1rem}
+.hyp-f .hf-player .demo-player{margin:.5rem 0}
+.hyp-f .hf-player p{flex:1 1 22rem;color:var(--teal);font-weight:600}
+.hyp-f .hf-top{align-items:stretch}
+.hyp-f .panel svg{display:block;width:100%;margin-inline:auto}
+.hyp-f [data-hf="plot"]{cursor:ew-resize;touch-action:pan-y;user-select:none}
+.hyp-f figure{max-width:570px;margin-inline:auto}
+.hyp-f .hf-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem;font-size:.85rem;font-weight:600;margin:.55rem 0 1rem}
+.hyp-f .hf-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.hyp-f .hf-legend span::before{content:"";display:inline-block;width:.87rem;height:.87rem;background:var(--teal);border-radius:2px}
+.hyp-f .hf-legend span:first-child::before{width:3px;background:var(--ink)}
+.hyp-f .hf-legend span:nth-child(2)::before{background:var(--orange);opacity:.75}
+.hyp-f .hf-result{background:var(--tint);padding:.9rem 1rem;border-radius:8px;margin:.9rem 0}
+.hyp-f .hf-result strong{color:var(--teal);font:400 clamp(1.7rem,3vw,2.4rem)/1.15 var(--serif);display:block;margin-bottom:.3rem;letter-spacing:-.03em}
+.hyp-f .hf-muted,.hyp-f .hf-detail{font-size:.91rem;color:var(--muted)}
+.hyp-f .hf-fields{display:flex;flex-wrap:wrap;gap:.65rem .9rem;margin:.5rem 0 1rem}
+.hyp-f [data-hf="hypotheses"]{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
+.hyp-f .hf-fields label{flex:1 1 10rem;display:flex;flex-direction:column;justify-content:space-between;gap:.35rem}
+.hyp-f label,.hyp-f output{font-size:.92rem;font-weight:600}
+.hyp-f select{height:42px;width:100%}
+.hyp-f .hf-slider{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;margin-top:1rem}
+.hyp-f .hf-slider input{width:100%;height:22px;margin:0}
+.hyp-f output,.hyp-f .hf-detail summary,.hyp-f .hf-errors .lesson-grid>div>strong{font-weight:650;color:var(--teal)}
+.hyp-f .hf-calc{padding:.75rem 1rem;background:var(--formula-bg);color:var(--formula-ink);border-radius:7px;margin:1rem 0;font:1.04rem/1.5 Georgia,serif}
+.hyp-f .hf-detail p,.hyp-f .hf-errors .lesson-grid p{margin-top:.55rem}
+.hyp-f .hf-errors{margin-top:18px}
+.hyp-f .hf-errors .lesson-grid{margin:1rem 0;gap:clamp(1rem,3vw,2.4rem);font-size:.94rem}
+.hyp-f .hf-errors h3{font-size:1.15rem;font-weight:600}
+.hyp-f .hf-errors svg{max-width:420px;margin:.7rem 0}
+.hyp-f .hf-errors .hf-muted{border-top:1px solid var(--line);padding-top:.8rem}
+@media(max-width:520px){
+  .hyp-f .hf-legend{font-size:.8rem;gap:.35rem .7rem}
+  .hyp-f figure svg text{font-size:20px}
+  .hyp-f .hf-fields label{flex-basis:100%}
+  .hyp-f .hf-calc{padding:.65rem .7rem}
+}
+
+.hyp-asphalt .ha-player{display:flex;align-items:center;gap:0 1rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+.hyp-asphalt .ha-player .demo-player{margin:.5rem 0}
+.hyp-asphalt .ha-player p{color:var(--teal);font-weight:600;flex:1 1 22rem}
+.hyp-asphalt .ha-grid{align-items:stretch}
+.hyp-asphalt figure{max-width:535px;margin-inline:auto}
+.hyp-asphalt figure svg{display:block;width:100%;height:auto}
+.hyp-asphalt .ha-key{display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-size:.84rem;margin:.5rem 0 .95rem;font-weight:600}
+.hyp-asphalt .ha-key span{display:inline-flex;align-items:center;gap:.4rem}
+.hyp-asphalt .ha-key span::before{content:"";width:.85rem;height:.85rem;background:var(--orange);border-radius:2px;opacity:.8}
+.hyp-asphalt .ha-key span+span::before{background:var(--teal)}
+.hyp-asphalt .ha-fields{display:grid;align-items:center;grid-template-columns:1fr auto;gap:.5rem .4rem;font-size:.94rem;font-weight:600;margin:1.15rem 0}
+.hyp-asphalt .ha-fields output{color:var(--teal);justify-self:end}
+.hyp-asphalt .ha-fields input{grid-column:1/-1;width:100%;height:22px;margin:0 0 .55rem;accent-color:var(--teal)}
+.hyp-asphalt .ha-fields select{height:40px}
+.hyp-asphalt .ha-results{background:var(--tint);padding:.9rem 1rem;border-radius:8px}
+.hyp-asphalt .ha-results>div{display:grid;grid-template-columns:1fr auto;gap:.2rem .3rem;align-items:center}
+.hyp-asphalt .ha-results>div+div{padding-top:.6rem;margin-top:.6rem;border-top:1px solid var(--line)}
+.hyp-asphalt .ha-results p{grid-column:1/-1;font-size:.9rem;line-height:1.45}
+.hyp-asphalt .ha-results b{font:400 1.65rem/1.1 var(--serif);font-variant-numeric:tabular-nums;color:var(--teal)}
+.hyp-asphalt .ha-calc{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+.hyp-asphalt .ha-calc summary{color:var(--teal);font-weight:650}
+.hyp-asphalt .ha-calc p{margin-top:.55rem}
+@media(max-width:900px){
+  .hyp-asphalt figure svg text{font-size:20px}
+  .hyp-asphalt .ha-results b{font-size:1.35rem}
+  .hyp-asphalt .ha-results strong{font-size:.92rem}
+}
+@media(max-width:420px){
+  .hyp-asphalt .ha-results{padding:.75rem}
+  .hyp-asphalt .ha-results b{font-size:1.2rem}
+  .hyp-asphalt .ha-results strong{font-size:.88rem}
+}
+
+.ht-cases { margin-bottom:1.15rem }
+.ht-cases .btn[aria-pressed=true] { color:var(--on-teal); background:var(--teal); border-color:var(--teal) }
+.ht-lab .panel { font-variant-numeric:tabular-nums }
+.ht-lab .panel-head button { font-size:.82rem; padding:.35rem .75rem; min-height:34px }
+.ht-row,.ht-player,.ht-lab [data-ht=claims],.ht-lab figcaption {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.3rem .9rem; justify-content:space-between
+}
+.ht-player { justify-content:flex-start; margin:.8rem 0 1.15rem }
+.ht-player .demo-player { margin:0 }
+.ht-player [data-ht=cue] { flex:1 1 270px; font-size:.91rem; color:var(--muted) }
+.ht-player [data-ht=cue]:empty { display:none }
+.ht-lab [data-ht=sample] { padding:.95rem; border-radius:8px; background:var(--soft); font-size:.94rem }
+.ht-lab small,.ht-lab figcaption { display:block; font-size:.84rem; line-height:1.42; color:var(--muted); margin-top:.4rem }
+.ht-lab figcaption { display:flex; gap:.2rem .75rem; margin:.1rem 0 .85rem }
+.ht-lab [data-ht=sample] small { margin-top:.65rem }
+.ht-settings { margin-top:1.2rem; font-size:.93rem; font-weight:600 }
+.ht-settings input { display:block; width:100%; margin:.5rem 0 .8rem; min-height:24px }
+.ht-settings .ht-row+.ht-row { margin-top:.75rem }
+.ht-settings output,.ht-work summary,.ht-decision strong,.ht-lab [data-ht=claims] b { color:var(--teal) }
+.ht-lab [data-ht=claims] { justify-content:flex-start; gap:.3rem 1.5rem; margin:.75rem 0; font-size:.97rem }
+.ht-lab [data-ht=claims] b { margin-right:.25rem }
+.ht-lab svg:not(.demo-player svg) { width:100%; display:block; height:auto }
+.ht-lab svg text { fill:currentColor; font:16px var(--sans); font-variant-numeric:tabular-nums }
+.ht-lab svg text[font-weight] { font-weight:700 }
+.ht-lab [data-ht=chart] { container-type:inline-size }
+@container (max-width:360px) {
+  .ht-lab [data-ht=chart] text { font-size:20px }
+}
+.ht-decision { border-radius:7px; padding:.7rem 1rem; background:var(--tint) }
+.ht-decision strong { font:400 clamp(1.25rem,2.1vw,1.65rem)/1.2 var(--serif); letter-spacing:-.03em }
+.ht-lab .ht-decision p { margin-top:.35rem; font-size:.94rem }
+.ht-work { margin-top:1rem; font-size:.92rem; overflow-wrap:anywhere }
+.ht-work summary { font-weight:650 }
+.ht-math { padding:.6rem .8rem; margin:.65rem 0; border-radius:6px; background:var(--formula-bg); color:var(--formula-ink) }
+.ht-speed { position:relative; margin:1.5rem .3rem .25rem; height:45px; border-top:2px solid var(--muted) }
+.ht-speed::before { content:''; position:absolute; top:-3px; height:4px; background:var(--orange); left:min(var(--base),var(--obs)); right:calc(100% - max(var(--base),var(--obs))) }
+.ht-speed i { position:absolute; left:var(--base); top:-16px; height:30px; border-left:2px dashed var(--teal) }
+.ht-speed i+i { left:var(--obs); top:-9px; width:16px; height:16px; border:2px solid var(--soft); transform:translateX(-50%); background:var(--orange); border-radius:50% }
+.ht-speed span { position:absolute; left:0; top:14px; font-size:.82rem; color:var(--muted) }
+.ht-speed span+span { left:auto; right:0 }
+.ht-vote { height:12px; background:var(--line); border-radius:3px; margin:.3rem 0 .7rem }
+.ht-vote i { display:block; background:var(--teal); height:100%; border-radius:inherit }
+.ht-vote:last-of-type i { background:var(--orange) }
+.ht-dots { display:grid; grid-template-columns:repeat(20,minmax(0,1fr)); gap:4px; max-width:365px; margin:.8rem auto }
+.ht-dots i { aspect-ratio:1; border-radius:50%; border:1px solid var(--muted) }
+.ht-dots .ht-yes { background:var(--teal); border-color:var(--teal) }
+@media(max-width:540px) {
+  .ht-lab .ht-cases { gap:.4rem }
+  .ht-cases .btn { font-size:.82rem; padding:.5rem .65rem }
+  .ht-dots { gap:3px }
+  .ht-lab [data-ht=sample] { padding:.7rem }
+}
+
+.hyp-np .hn-player{display:flex;align-items:center;gap:0 1rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+.hyp-np .hn-player .demo-player{margin:.5rem 0}
+.hyp-np .hn-player p{color:var(--teal);font-weight:600;flex:1 1 22rem}
+.hyp-np .hn-lab{align-items:stretch}
+.hyp-np .hn-lab h2{line-height:1.15}
+.hyp-np .hn-lab .btn{font-size:.84rem;min-height:36px;padding:.5rem .72rem}
+.hyp-np .hn-row,.hyp-np .hn-labels{display:grid;grid-template-columns:10% 33% minmax(0,1fr);align-items:center;font-size:.92rem;font-variant-numeric:tabular-nums;text-align:center}
+.hyp-np .hn-labels{font-size:.8rem;color:var(--muted);font-weight:600;padding:.2rem 0 .45rem}
+.hyp-np .hn-unit{display:none}
+.hyp-np .hn-row{padding:.32rem 0;border-top:1px solid var(--grid);transition:background .22s}
+.hyp-np .hn-change{background:color-mix(in srgb,var(--teal) 8%,transparent)}
+.hyp-np .hn-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+.hyp-np .hn-id,.hyp-np .hn-times span{color:var(--muted);font-size:.82rem}
+.hyp-np .hn-times{white-space:nowrap}
+.hyp-np .hn-times b{color:var(--teal)}
+.hyp-np [role=group]{display:grid;grid-template-columns:1.25fr .8fr 1.25fr}
+.hyp-np [data-sign]{min-height:35px;padding:.25rem .1rem;font-weight:600;font-size:.85rem;line-height:1.25;border-radius:0}
+.hyp-np [data-sign]:first-child{border-radius:6px 0 0 6px}
+.hyp-np [data-sign]:last-child{border-radius:0 6px 6px 0}
+.hyp-np [data-sign]+[data-sign]{margin-left:-1px}
+.hyp-np [data-sign]:focus-visible,.hyp-np [data-sign]:hover{border-color:var(--teal);position:relative;z-index:2}
+.hyp-np [data-sign][aria-pressed=true]{background:var(--teal);color:var(--on-teal);border-color:var(--teal);position:relative;z-index:1}
+.hyp-np [data-sign="longer"][aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.hyp-np [data-sign="tie"][aria-pressed=true]{background:var(--tint);color:var(--ink);border-color:var(--muted)}
+.hyp-np [data-hn="counts"]{padding-top:.75rem;margin-top:.25rem;text-align:center;border-top:1px solid var(--grid);font-weight:600;color:var(--teal)}
+.hyp-np figure{max-width:530px;margin-inline:auto}
+.hyp-np figure svg{display:block;width:100%;height:auto}
+.hyp-np figcaption,.hyp-np details{font-size:.9rem;color:var(--muted)}
+.hyp-np figcaption{display:flex;gap:.45rem;align-items:baseline;margin-top:.5rem}
+.hyp-np figcaption::before{content:"";flex:0 0 .85rem;height:.85rem;border-radius:2px;background:var(--teal)}
+.hyp-np .hn-empty{display:grid;place-items:center;aspect-ratio:2;color:var(--muted);text-align:center}
+.hyp-np .hn-result{background:var(--tint);padding:.8rem 1rem;border-radius:8px;margin:.9rem 0}
+.hyp-np .hn-result strong{color:var(--teal);font:400 clamp(1.65rem,3vw,2.4rem)/1.15 var(--serif);display:block;margin-bottom:.3rem;letter-spacing:-.03em}
+.hyp-np .hn-result p{font-size:.95rem}
+.hyp-np details[data-hn] summary{font-weight:650;color:var(--teal)}
+.hyp-np details[data-hn] p{margin-top:.45rem}
+.hyp-np .hn-methods{margin-top:18px}
+.hyp-np .hn-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem 1.8rem;margin-top:1.2rem}
+.hyp-np .hn-list div{border-top:1px solid var(--line);padding-top:.8rem}
+.hyp-np .hn-list h3{font-size:1.03rem;color:var(--teal);margin-bottom:.35rem}
+.hyp-np .hn-list p{font-size:.91rem}
+.hyp-np .hn-list strong{font-weight:600}
+@media(min-width:761px) and (max-width:960px){
+  .hyp-np .hn-row,.hyp-np .hn-labels{grid-template-columns:11% 29% minmax(0,1fr);font-size:.85rem}
+  .hyp-np .hn-labels{font-size:.75rem;line-height:1.15}
+  .hyp-np .hn-unit{display:block}
+  .hyp-np [data-sign]{font-size:.8rem}
+  .hyp-np .hn-times span:last-child{display:none}
+}
+@media(max-width:900px){
+  .hyp-np .hn-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hyp-np figure svg text{font-size:20px}
+}
+@media(max-width:540px){
+  .hyp-np .hn-list{grid-template-columns:minmax(0,1fr);gap:.8rem}
+  .hyp-np .hn-labels,.hyp-np .hn-row{grid-template-columns:11% 29% minmax(0,1fr);font-size:.86rem}
+  .hyp-np .hn-labels{font-size:.74rem;line-height:1.12}
+  .hyp-np .hn-unit{display:block}
+  .hyp-np [data-sign]{font-size:.8rem;min-height:39px}
+  .hyp-np .hn-times span:last-child{display:none}
+  .hyp-np [data-hn="counts"]{font-size:.9rem}
+}
+@media(max-width:365px){
+  .hyp-np .hn-labels{font-size:.69rem}
+  .hyp-np [data-sign]{font-size:.72rem}
+  .hyp-np .hn-times{font-size:.79rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hyp-np .hn-row{transition:none}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top" id="home"><div class="top-inner">
 <a class="brand" href="#home" aria-label="Probability Lab home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Probability Lab</a>
-<nav class="main-nav" aria-label="Main navigation"><a href="#experiments" data-nav="experiments">Experiments</a><a href="#explorer" data-nav="explorer">Compare</a><a href="#challenges" data-nav="challenges">Questions</a><a href="#confidence" data-nav="confidence">Confidence intervals</a><a href="#downloads" data-nav="downloads">Downloads</a></nav>
+<nav class="main-nav" aria-label="Main navigation"><a href="#experiments" data-nav="experiments">Experiments</a><a href="#explorer" data-nav="explorer">Compare</a><a href="#challenges" data-nav="challenges">Questions</a><a href="#confidence" data-nav="confidence">Confidence intervals</a><a href="#hypothesis" data-nav="hypothesis">Hypothesis tests</a><a href="#downloads" data-nav="downloads">Downloads</a></nav>
 <div class="nav-tools"><button id="instructor-open" class="subtle"><span data-icon="instructor"></span><span>Instructor</span></button><button class="icon-button" id="theme" aria-label="Switch color theme"></button></div>
 </div></header>
 <div id="presentation"><aside id="lecture-side" aria-label="Lecture navigation"></aside><main id="content" tabindex="-1"></main></div>
@@ -2983,7 +3177,7 @@ window.addDiscreteQuestions = function(add) {
         function draw() {
             const options = bank.filter(q => filter === 'all' || q.module === filter), original = bank[open], mem = state(original), q = { ...original, ...mem.version };
             const tallies = options.filter(x => state(x).correct).length;
-            el.innerHTML = `<div class="${embedded ? 'ex-practice' : 'ex-page'}">${embedded ? '' : `<header class="ex-head"><h1>Try a question</h1><a class="ci-switch" href="#exercises">Confidence interval exercises →</a></header>
+            el.innerHTML = `<div class="${embedded ? 'ex-practice' : 'ex-page'}">${embedded ? '' : `<header class="ex-head"><h1>Try a question</h1><div class="ci-links"><a class="ci-switch" href="#exercises">Confidence interval exercises →</a><a class="ci-switch" href="#hypothesis-exercises">Hypothesis testing exercises →</a></div></header>
         <label class="ex-topic-select">Topic <select data-topic-select>${Object.entries({all:"All topics",...modules}).map(([k,n])=>`<option value="${k}" ${filter===k?"selected":""}>${n}</option>`).join("")}</select></label>`}
         <div class="ex-q-layout ${embedded?'':'ex-q-compact'}"><div>${embedded?'':`<details data-question-menu ${listOpen?'open':''}><summary>Choose a question</summary>`}<div class="ex-card ex-q-list" role="group" aria-label="Choose a challenge">${options.map((item, i) => `<button data-q="${item.id}" aria-current="${item.id === open}"><span class="ex-q-num" aria-label="${state(item).correct ? 'Answered correctly' : 'Question ' + (i + 1)}">${state(item).correct ? '✓' : String(i + 1).padStart(2, '0')}</span><span>${item.title}<small>${item.kind}</small></span></button>`).join('')}</div>${embedded?'':'</details>'}<p class="ex-small" data-tally>${tallies} of ${options.length} answered correctly</p></div>
         <section class="ex-card ex-q-body" aria-label="Selected exercise"><div class="ex-eyebrow">${modules[q.module]} · ${q.kind}</div><h${embedded ? 3 : 2}>${q.title}</h${embedded ? 3 : 2}> ${q.id===firstCount.id?'<div class="ex-coin-row" aria-label="Tails, heads, tails"><b>Tails</b><b>Heads</b><b>Tails</b></div>':''}<p class="ex-question">${q.id===firstCount.id?'How many tails can you count?':q.question}</p>
@@ -5512,6 +5706,1213 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
 })();
 
 
+/* hypothesis/practice.js */
+window.HypPractice = [
+  {
+    name: 'Choose a tail',
+    prompt: 'An airline sells 7% of all tickets. Before seeing any new sales, you ask whether its share will rise after a fare cut. Which alternative hypothesis fits?',
+    choices: ['The share falls below 7%', 'The share rises above 7%', 'The share changes in either direction'],
+    answer: 1, hint: 'Which side of 7% would count as a rise?',
+    why: 'The alternative is p > 0.07. Only unusually high shares support a rise, so we use the right tail. The null covers shares at or below 7%.'
+  },
+  {
+    name: 'Read a p-value',
+    prompt: 'Traffic used to average 8,000 vehicles per hour. After a mall opens, nine days average 8,300. The one-sided p-value is about 0.08. What does 8% describe?',
+    choices: ['The chance the mall caused the rise', 'The chance the old average still holds', 'The chance of an average of 8,300 or more if the old traffic pattern still holds'],
+    answer: 2, hint: 'Imagine repeating the nine days under the old traffic pattern.',
+    why: 'With the old mean of 8,000 and known standard deviation of 640, z = 300 ÷ (640 ÷ √9) ≈ 1.41. About 8 in 100 such averages reach 8,300 or more. At 5%, we lack evidence of a rise.'
+  },
+  {
+    name: 'Spot a false alarm',
+    prompt: 'An asphalt plant really does average 5% asphalt. A test says the average has changed. What happened?',
+    choices: ['A Type I error', 'A Type II error', 'A correct decision'],
+    answer: 0, hint: 'The alarm rang even though the plant was on target.',
+    why: 'A Type I error means rejecting a true null hypothesis. In the plant’s two-sided test at 10%, about 5 in 100 samples give a false alarm on the low side and 5 on the high side.'
+  },
+  {
+    name: 'Find the power',
+    prompt: 'The plant now averages 4.5% asphalt. A three-batch test misses this change 68.5% of the time. What percentage of the time does it catch the change?',
+    unit: 'percent', answer: 31.5, hint: 'Out of 100%, subtract the percentage of missed changes.',
+    why: 'Missing a real change is a Type II error. Its probability is β. The chance of detecting this change is the power, 1 − β = 100% − 68.5% = 31.5%.'
+  },
+  {
+    name: 'Compare sample sizes',
+    prompt: 'Two speed surveys give the same average and sample standard deviation. One has 36 independent readings, the other 1,296. How many times larger is the standard error in the smaller survey?',
+    unit: 'times', answer: 6, hint: 'The standard error is s ÷ √n. Compare √1,296 with √36.',
+    why: 'The smaller survey has SE = s ÷ 6. The larger one has SE = s ÷ 36. That makes the smaller survey’s SE six times as large. For the same gap from 60 mph, its t statistic is one-sixth as large in magnitude.'
+  },
+  {
+    name: 'Test one variance',
+    prompt: 'Do speeds vary more than expected? For 100 independent, normally distributed speeds, the sample variance is 19.51 and the benchmark is 20. The right-tail χ² cutoff is 123.23. What do you conclude?',
+    choices: ['The variance exceeds 20', 'There is too little evidence for a variance above 20', 'The variance is exactly 20'],
+    answer: 1, hint: 'Compare (100 − 1) × 19.51 ÷ 20 with the cutoff.',
+    why: 'The statistic is χ² = 96.57 with 99 degrees of freedom. It falls below 123.23, so we fail to reject the null at 5%. The true variance is still uncertain.'
+  },
+  {
+    name: 'Count transit riders',
+    prompt: '28 of 100 commuters use transit. If the true share is 20%, the standard error is 4 percentage points. How many standard errors above 20% is the observed share?',
+    unit: 'standard errors', answer: 2, hint: 'Find the gap in percentage points, then divide by 4.',
+    why: 'The gap is 28% − 20% = 8 percentage points. That gives z = 8 ÷ 4 = 2. The normal approximation gives a right-tail p-value of about 0.023, evidence for a share above 20% at the 5% level.'
+  },
+  {
+    name: 'Compare two means',
+    prompt: 'Two independent surveys found mean speeds of 57.65 mph before a speed limit was lifted and 60.48 mph after. The 95% interval for the change is +2.36 to +3.30 mph. What can we say?',
+    choices: ['The policy caused every driver to speed up', 'There is no evidence of a change', 'The data support a rise in average speed'],
+    answer: 2, hint: 'Look for zero in the interval. Think about what else might have changed.',
+    why: 'The estimated rise is 60.48 − 57.65 = 2.83 mph. The whole interval is above zero, so the two-sided test rejects equal means at 5%. Weather or traffic conditions could also have changed.'
+  },
+  {
+    name: 'Pair the tyres',
+    prompt: 'Each of 20 cars tests both tyre designs. You calculate one wear difference per car. How many degrees of freedom does the paired t test use?',
+    unit: 'degrees of freedom', answer: 19, hint: 'Count the pairs, then subtract one.',
+    why: 'Each car gives one difference, so the sample size is 20. Estimating the average difference leaves 20 − 1 = 19 degrees of freedom. Pairing helps account for differences between cars.'
+  },
+  {
+    name: 'Pool two shares',
+    prompt: 'On route A, 30 of 100 riders use a travel pass. On route B, 20 of 150 do. When testing equal shares, what pooled percentage do you use?',
+    unit: 'percent', answer: 20, hint: 'Count all pass holders and divide by all riders.',
+    why: 'There are 30 + 20 = 50 pass holders among 100 + 150 = 250 riders. The pooled share is 50 ÷ 250 = 20%. Pooling gives each rider the same weight.'
+  },
+  {
+    name: 'Compare two variances',
+    prompt: 'A two-sided F test compares speed variances before and after a policy change. Its p-value is 0.054. Which significance levels would lead you to reject equal variances?',
+    choices: ['Both 5% and 10%', '10% only', 'Neither 5% nor 10%'],
+    answer: 1, hint: 'Write 0.054 as a percentage and compare it with each level.',
+    why: 'The p-value is 5.4%. It falls below 10% but above 5%. Choose the significance level before looking at the data. The test compares how spread out speeds are.'
+  },
+  {
+    name: 'Compare ratings',
+    prompt: 'Two independent groups rate different bus routes from one to five stars. Which test compares the groups using ranks?',
+    choices: ['Mann–Whitney U test', 'Paired t test', 'Wilcoxon signed-rank test'],
+    answer: 0, hint: 'Each rider rates only one route. There are no matched pairs.',
+    why: 'Mann–Whitney ranks the ratings from both groups together. It can detect a tendency for one group to give higher ratings. The two paired tests require linked observations.'
+  }
+];
+
+
+/* hypothesis/foundations.js */
+(() => {
+  'use strict';
+  const base = 8000, sigma = 640;
+  // Standard normal quantiles for one tail and for two equal tails.
+  const critical = {
+    1: [2.326347874, 2.575829304],
+    5: [1.644853627, 1.959963985],
+    10: [1.281551566, 1.644853627]
+  };
+  const vehicles = (value, decimals = 0) => value.toLocaleString('en-US', {
+    minimumFractionDigits: decimals, maximumFractionDigits: decimals
+  });
+  const pct = p => p < .0005 ? 'below 0.1%' : p > .9995 ? 'above 99.9%' : +(100 * p).toFixed(1) + '%';
+  const pText = (p, level) => p < .0001 ? 'p < 0.0001' : p > .99995 ? 'p > 0.9999' :
+    'p = ' + p.toFixed(Math.abs(p - level / 100) < .00005 ? 6 : 4);
+  const axisScale = .21;
+
+  // Integrate from 0, using symmetry to evaluate either tail.
+  function cdf(z) {
+    if (Math.abs(z) > 8) return z > 0 ? 1 : 0;
+    const step = z / 200;
+    let sum = 1 + Math.exp(-z * z / 2);
+    for (let i = 1; i < 200; i++) sum += (i % 2 ? 4 : 2) * Math.exp(-((i * step) ** 2) / 2);
+    return .5 + step * sum / (3 * Math.sqrt(2 * Math.PI));
+  }
+  function test(mean, n, tail, level) {
+    const both = tail === 'both', lower = tail === 'lower';
+    const limit = critical[level][both ? 1 : 0];
+    const se = sigma / Math.sqrt(n), z = (mean - base) / se;
+    const lo = base - limit * se, hi = base + limit * se;
+    const p = both ? 2 * cdf(-Math.abs(z)) : cdf(lower ? z : -z);
+    const shifted = base + (lower ? -400 : 400);
+    const power = (both || lower ? cdf((lo - shifted) / se) : 0) +
+                  (both || !lower ? cdf((shifted - hi) / se) : 0);
+    const reject = x => both ? x <= lo || x >= hi : lower ? x <= lo : x >= hi;
+    return {mean, n, both, lower, level, limit, se, z, lo, hi, p, shifted, power, reject};
+  }
+
+  function plot({mean, n, both, lower, level, se, lo, hi, p}) {
+    // All settings use the same horizontal scale. More days narrow the curve.
+    const min = 6900, max = 9100, axis = 194;
+    const x = value => +(250 + (value - base) * axisScale).toFixed(2);
+    const y = value => +(axis - 143 * Math.exp(-(((value - base) / se) ** 2) / 2)).toFixed(2);
+    const curve = (a, b) => Array.from({length: 161}, (_, i) => {
+      const value = a + (b - a) * i / 160;
+      return x(value) + ',' + y(value);
+    }).join(' ');
+    const band = (a, b, edge) => `<rect x="${x(a)}" y="34" width="${x(b)-x(a)}" height="160" fill="var(--orange)" opacity=".16"/>
+      <path d="M${x(edge)} 34V194" stroke="var(--orange)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+    const area = (a, b) => `<polygon points="${x(a)},194 ${curve(a,b)} ${x(b)},194" fill="var(--teal)" fill-opacity=".72"/>`;
+    const d = Math.abs(mean - base);
+    const label = `${n}-day averages if the true mean is 8,000. Observed ${vehicles(mean)}. ${pText(p,level)}. The rejection region covers ${level} percent of the curve.`;
+    return `<svg viewBox="0 0 500 255" role="img" aria-label="${label}">
+      ${both || lower ? band(min,lo,lo) : ''}${both || !lower ? band(hi,max,hi) : ''}
+      <path d="M250 34V194" stroke="var(--muted)" stroke-dasharray="3 4"/>
+      <polygon points="19,194 ${curve(min,max)} 481,194" fill="var(--teal)" opacity=".07"/>
+      ${both ? area(min,base-d) + area(base+d,max) : lower ? area(min,mean) : area(mean,max)}
+      <polyline points="${curve(min,max)}" stroke="var(--teal)" fill="none" stroke-width="2.8"/>
+      <path d="M19 194H481" stroke="var(--muted)"/>
+      <g text-anchor="middle" fill="currentColor" font-size="17">
+        ${[7100,7550,8000,8450,8900].map(v=>`<path d="M${x(v)} 194v6" stroke="currentColor"/><text x="${x(v)}" y="218">${vehicles(v)}</text>`).join('')}
+        <text x="250" y="247">Average vehicles per hour</text>
+        <text x="${x(mean)}" y="22" font-size="20" font-weight="700">${vehicles(mean)}</text>
+      </g>
+      <path d="M${x(mean)} 30V194" stroke="currentColor" stroke-width="2.4"/>
+      <circle cx="${x(mean)}" cy="194" r="6" fill="currentColor" stroke="var(--panel)" stroke-width="1.5"/>
+    </svg>`;
+  }
+
+  // A normal sample average has exactly the distribution μ + SE × Z.
+  function draws(random) {
+    return Array.from({length:100}, () =>
+      Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random()));
+  }
+  function repeat(get, {se, level, reject, shifted, power, n}, noise) {
+    // Replay the same noise in both worlds and when settings change.
+    const outcomes = (name, truth, isError) => {
+      let count = 0;
+      const marks = noise.map((z,i) => {
+        const error = reject(truth + se * z) === isError;
+        if (error) count++;
+        return `<circle cx="${10 + (i % 20) * 20}" cy="${10 + Math.floor(i / 20) * 20}" r="${error ? 8 : 6}" fill="var(--${error ? 'orange' : 'teal'})" opacity="${error ? 1 : .4}"/>`;
+      });
+      get(name).innerHTML = `<svg viewBox="0 0 400 100" aria-hidden="true">${marks.join('')}</svg>`;
+      return count;
+    };
+    const alarms = outcomes('stable', base, true), misses = outcomes('change', shifted, false);
+    get('runs').textContent = `Each dot is one ${n}-day study. Orange dots mark mistakes.`;
+    get('alarms').textContent = `${alarms} false alarm${alarms === 1 ? '' : 's'} in 100 studies`;
+    get('misses').textContent = `${misses} ${misses === 1 ? 'miss' : 'misses'} in 100 studies`;
+    get('shifted').textContent = `Traffic ${shifted > base ? 'rises' : 'falls'} to ${vehicles(shifted)}`;
+    get('type-one').innerHTML = `A <strong>Type I error</strong> means sounding the alarm when nothing changed. The chance here is <strong>α = ${level}%</strong>.`;
+    get('type-two').innerHTML = `A <strong>Type II error</strong> means missing this change. Its chance (β) is <strong>${pct(1 - power)}</strong>. The chance of detecting it, <strong>power = 1 − β</strong>, is <strong>${pct(power)}</strong>.`;
+  }
+
+  function mount(el) {
+    el.innerHTML = `<div class="hyp-f">
+      <h1>Did traffic rise after the mall opened?</h1>
+      ${OptUI.intro([
+        'Before the mall opened, the highway carried <strong>8,000 vehicles per hour</strong> at rush hour.',
+        'Over the next <strong>9 days</strong>, the average was <strong>8,300</strong>.',
+        'The curve shows which averages we might see if traffic stayed the same.',
+        'Drag the observed average into the <strong>orange region</strong> to see when we would call the change unusual.'
+      ], 'z = (x̄ − 8,000) / SE &nbsp; · &nbsp; SE = 640 / √n',
+        'The standard error (SE) measures how much averages vary. The z-score counts how many SEs the observed average x̄ sits above or below 8,000.')}
+      <div class="hf-player">
+        <div data-hf="demo"></div><p data-hf="guide" hidden></p>
+      </div>
+      <div class="lesson-grid hf-top">
+        <section class="panel">
+          <div class="panel-head"><h2 data-hf="title"></h2></div>
+          <figure>
+            <div data-hf="plot"></div>
+            <figcaption class="hf-legend"><span>Observed average</span><span>Reject H₀</span><span>p-value area</span></figcaption>
+          </figure>
+          <p data-hf="threshold"></p>
+          <div class="hf-result" aria-live="polite">
+            <strong data-hf="decision"></strong>
+            <p data-hf="why"></p>
+          </div>
+          <p class="hf-muted" data-hf="takeaway"></p>
+        </section>
+        <section class="panel hf-inputs">
+          <div class="panel-head"><h2>Choose the test</h2><button class="btn" type="button" data-hf="reset">Reset</button></div>
+          <div class="hf-fields">
+            <label>What counts as a change?
+              <select id="hf-tail">
+                <option value="upper">Increase only</option>
+                <option value="lower">Decrease only</option>
+                <option value="both">Either direction</option>
+              </select>
+            </label>
+            <label>Significance level α
+              <select id="hf-alpha"><option value="1">1%</option><option value="5" selected>5%</option><option value="10">10%</option></select>
+            </label>
+          </div>
+          <p data-hf="hypotheses"></p>
+          <p class="hf-muted" data-hf="tails"></p>
+          <div class="hf-slider">
+            <label for="hf-mean">Observed average</label><output for="hf-mean" data-hf="mean"></output>
+            <input id="hf-mean" type="range" min="7200" max="8800" step="10" value="8300">
+          </div>
+          <div class="hf-slider">
+            <label for="hf-size">Days observed (n)</label><output for="hf-size" data-hf="size"></output>
+            <input id="hf-size" type="range" min="4" max="49" value="9">
+          </div>
+          <div class="hf-calc" data-hf="calc"></div>
+          <details class="hf-detail">
+            <summary>What does the p-value tell me?</summary>
+            <p data-hf="pdef"></p>
+            <p>We assume independent days, normally distributed counts and a known daily standard deviation of 640 vehicles per hour.</p>
+          </details>
+        </section>
+      </div>
+      <section class="panel hf-errors">
+        <div class="panel-head"><h2>How often can we be wrong?</h2>
+          <button type="button" class="btn" data-hf="sample">Run 100 more studies</button>
+        </div>
+        <p data-hf="runs"></p>
+        <div class="lesson-grid">
+          <div>
+            <h3>Traffic stays at 8,000</h3>
+            <div data-hf="stable"></div>
+            <strong data-hf="alarms"></strong>
+            <p data-hf="type-one"></p>
+          </div>
+          <div>
+            <h3 data-hf="shifted"></h3>
+            <div data-hf="change"></div>
+            <strong data-hf="misses"></strong>
+            <p data-hf="type-two"></p>
+          </div>
+        </div>
+        <p class="hf-muted">Try more days. The same 400-vehicle change becomes easier to spot. The false alarm rate stays at α in the long run.</p>
+      </section>
+    </div>`;
+
+    const get = key => el.querySelector(`[data-hf="${key}"]`);
+    const mean = el.querySelector('#hf-mean'), size = el.querySelector('#hf-size');
+    const tail = el.querySelector('#hf-tail'), alpha = el.querySelector('#hf-alpha');
+    let noise = draws(Math.random);
+
+    function render() {
+      const result = test(+mean.value, +size.value, tail.value, +alpha.value);
+      const {n, both, lower, level, limit, se, z, lo, hi, p, reject} = result;
+      const m = result.mean, significant = reject(m);
+      const direction = both ? 'a change' : lower ? 'a decrease' : 'an increase';
+      const signs = both ? ['=', '≠'] : lower ? ['≥', '&lt;'] : ['≤', '&gt;'];
+      // Keep small differences visible if a rounded cutoff matches a slider value.
+      const digits = Math.abs(hi - Math.round(hi / 10) * 10) < .05 ? 3 : 1;
+      const limits = both ? `≤ ${vehicles(lo,digits)} or ≥ ${vehicles(hi,digits)}`
+        : lower ? `≤ ${vehicles(lo,digits)}` : `≥ ${vehicles(hi,digits)}`;
+      const extreme = both ? `at least ${vehicles(Math.abs(m-base))} away from 8,000 in either direction` :
+        `${vehicles(m)} or ${lower ? 'less' : 'more'}`;
+      get('title').textContent = `${n}-day averages if traffic stays at 8,000`;
+      get('mean').textContent = vehicles(m) + ' vehicles/h';
+      get('size').textContent = n;
+      get('hypotheses').innerHTML = `<span><strong>H₀</strong> (null) μ ${signs[0]} 8,000</span><span><strong>H₁</strong> (alternative) μ ${signs[1]} 8,000</span>`;
+      get('tails').textContent = `μ is the true average. ${both ? 'A two-tailed test puts ' + level/2 + '% on each end.' : 'A one-tailed test puts all ' + level + '% on the ' + (lower ? 'left.' : 'right.')} Choose the direction and α before looking at the data.`;
+      get('plot').innerHTML = plot(result);
+      get('threshold').innerHTML = `Reject H₀ for an average <strong>${limits}</strong>.`;
+      get('decision').textContent = significant ? 'Reject H₀' : 'Fail to reject H₀';
+      get('why').textContent = `${pText(p,level)}, ${significant ? 'below' : 'above'} α = ${(level / 100).toFixed(2)}. ${significant ? 'We have evidence of' : 'There is too little evidence of'} ${direction}.`;
+      get('takeaway').textContent = significant ? 'Other factors could also explain the change. This test alone cannot establish the cause.' : 'Traffic could still have changed. We haven’t proved that H₀ is true.';
+      get('calc').innerHTML = `SE = 640 / √${n} ≈ ${se.toFixed(2)}<br>z = (${vehicles(m)} − 8,000) / SE ≈ ${z.toFixed(3)}<br>Critical z ≈ ${both ? '±' : lower ? '−' : ''}${limit.toFixed(3)}`;
+      get('pdef').textContent = `If the true average is 8,000, the chance of a ${n}-day average ${extreme} is ${pct(p)}. This probability describes possible samples under H₀. It cannot tell us the probability that H₀ is true.`;
+      repeat(get, result, noise);
+    }
+
+    function set(m = 8300, n = 9, direction = 'upper', level = 5) {
+      mean.value = m;
+      size.value = n;
+      tail.value = direction;
+      alpha.value = level;
+      render();
+    }
+
+    // Use elapsed time so a paused or backgrounded lesson always resumes correctly.
+    let previous;
+    const player = OptUI.demo(get('demo'), {
+      onStart() { previous = ''; get('guide').hidden = false; },
+      onTick(t) {
+        let m = 8300, n = 9, direction = 'upper', level = 5, message;
+        if (t < 6) {
+          m = 8000 + 10 * Math.round(30 * Math.min(1, t / 5));
+          message = 'Start at 8,000. The black line moves to the nine-day average.';
+        } else if (t < 12) {
+          message = 'At 8,300, the line is still outside the orange region. We need about 8,351.';
+        } else if (t < 19) {
+          m += 10 * Math.round(20 * Math.min(1, (t - 12) / 4));
+          message = 'Move the average higher. The moment it enters orange, we reject H₀.';
+        } else if (t < 25) {
+          m = 8400;
+          message = 'At 8,400 we have enough evidence for an increase. What if either direction mattered?';
+        } else if (t < 31) {
+          m = 8400;
+          direction = 'both';
+          message = 'Splitting 5% between two ends moves both cutoffs farther out. Now 8,400 falls short.';
+        } else if (t < 39) {
+          n = 9 + Math.round(27 * Math.min(1, (t - 31) / 6));
+          message = 'Return to the increase test. With more days, the curve narrows and 8,300 becomes unusual.';
+        } else {
+          n = 36;
+          message = 'Compare the dots below. More days help us catch a real increase while the false alarm risk stays at 5%.';
+        }
+        const frame = [m, n, direction, level, message].join();
+        if (previous === frame) return;
+        previous = frame;
+        get('guide').textContent = message;
+        set(m, n, direction, level);
+      }
+    });
+    function stop() {
+      player.reset();
+      get('guide').hidden = true;
+    }
+    const chart = get('plot');
+    function moveLine(event) {
+      const box = chart.getBoundingClientRect();
+      const u = (event.clientX - box.left) * 500 / box.width;
+      mean.value = Math.round((base + (u - 250) / axisScale) / 10) * 10;
+      render();
+    }
+    chart.onpointerdown = event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      stop();
+      chart.setPointerCapture(event.pointerId);
+      moveLine(event);
+    };
+    chart.onpointermove = event => {
+      if (chart.hasPointerCapture(event.pointerId)) moveLine(event);
+    };
+    for (const control of [mean, size, tail, alpha]) control.oninput = () => { stop(); render(); };
+    get('reset').onclick = () => { stop(); set(); };
+    get('sample').onclick = () => { stop(); noise = draws(Math.random); render(); };
+    set();
+    return () => player.destroy();
+  }
+
+  window.HypFoundations = {mount};
+})();
+
+
+/* hypothesis/asphalt.js */
+(() => {
+  'use strict';
+  const limit = {1:2.5758293035489, 5:1.9599639845401, 10:1.6448536269515};
+  const pct = p => p < .0005 ? '<0.05%' : p > .9995 ? '>99.95%' : +(p*100).toFixed(2) + '%';
+
+  // Standard normal CDF by Simpson integration, using symmetry about zero.
+  function cdf(z) {
+    if (Math.abs(z) >= 8) return z < 0 ? 0 : 1;
+    const h = z / 240;
+    let s = 1 + Math.exp(-z*z/2);
+    for (let j = 1; j < 240; j++) s += (j % 2 ? 4 : 2) * Math.exp(-j*j*h*h/2);
+    return .5 + h*s / (3*Math.sqrt(2*Math.PI));
+  }
+  function calculate(n, mu, alpha) {
+    const se = .75 / Math.sqrt(n);
+    const low = 5 - limit[alpha]*se, high = 5 + limit[alpha]*se;
+    const beta = cdf((high-mu)/se) - cdf((low-mu)/se);
+    return {n, mu, alpha, se, low, high, beta, power:1-beta};
+  }
+
+  function chart({n, mu, alpha, se, low, high, beta, power}) {
+    const changed = mu !== 5;
+    const x = t => +(250 + (t - 5) * 107).toFixed(2);
+    const left = 2.85, right = 7.15;
+    function curve(center, axis, bottom) {
+      const y = t => +(axis - 95*Math.exp(-.5*((t-center)/se)**2)).toFixed(2);
+      const points = (a,b) => Array.from({length: 151}, (_,i) => {
+        const t = a + i*(b-a)/150;
+        return `${x(t)},${y(t)}`;
+      }).join(' ');
+      const region = (a,b,color) => `<polygon points="${x(a)},${axis} ${points(a,b)} ${x(b)},${axis}" fill="var(--${color})" opacity=".8"/>`;
+      const tails = bottom && changed ? 'teal' : 'orange';
+      return `${region(left,low,tails)}${region(low,high,bottom && changed ? 'orange' : 'line')}${region(high,right,tails)}
+        <polyline points="${points(left,right)}" fill="none" stroke="currentColor" stroke-width="2.3"/>
+        <path d="M20 ${axis}H480" stroke="var(--muted)"/>
+        <path d="M${x(center)} ${axis-95}v95" stroke="currentColor" stroke-dasharray="3 4"/>
+        <text x="${x(center)}" y="${axis-104}" text-anchor="middle" fill="currentColor" font-weight="650"
+          stroke="var(--panel)" stroke-width="5" paint-order="stroke">${center}%</text>`;
+    }
+    const label = changed ? `At a true mean of ${mu}%, the miss rate is ${pct(beta)} and the detection rate is ${pct(power)}.` : 'The two curves are identical.';
+    return `<svg viewBox="0 0 500 393" font-size="17" role="img" aria-label="Average across ${n} batches. The false alarm rate is ${alpha}%. ${label}">
+      <g fill="currentColor" font-weight="650"><text x="15" y="20">On target</text><text x="15" y="188">${changed ? 'After a shift' : 'Still on target'}</text></g>
+      ${curve(5,135,false)}${curve(mu,321,true)}
+      ${[low,high].map((t,i) => `<path d="M${x(t)} 44V145 M${x(t)} 224V321" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <text x="${x(t)+(i?5:-5)}" text-anchor="${i?'start':'end'}" y="165" font-weight="650" fill="currentColor">${t.toFixed(2)}%</text>`).join('')}
+      <g text-anchor="middle" fill="currentColor">
+        ${[3,4,5,6,7].map(t=>`<path d="M${x(t)} 321v6" stroke="currentColor"/><text x="${x(t)}" y="346">${t}%</text>`).join('')}
+        <text x="250" y="380">Average asphalt content in ${n} batches</text>
+      </g>
+    </svg>`;
+  }
+
+  function mount(el) {
+    el.innerHTML = `<div class="hyp-asphalt">
+      <h1>Can we spot a change in asphalt?</h1>
+      ${OptUI.intro([
+        'A plant aims for <strong>5% asphalt</strong> in its mix.',
+        'An engineer averages several independent batches and sounds an alarm if the average is <strong>too low or too high</strong>.',
+        'The top curve shows possible averages when the plant is on target.',
+        'Change the mean in the lower plot to see when the test <strong>misses a real change</strong>.'
+      ], 'SE = 0.75 / √n &nbsp; · &nbsp; Limits = 5 ± z × SE', 'Batch contents follow a normal distribution with known standard deviation 0.75 percentage points. The standard error (SE) measures how much the average of n batches varies.')}
+      <div class="ha-player"><div data-ha="demo"></div><p data-ha="guide" hidden></p></div>
+      <div class="lesson-grid ha-grid">
+        <section class="panel">
+          <div class="panel-head"><h2>When does the alarm ring?</h2></div>
+          <figure>
+            <div data-ha="plot"></div>
+            <figcaption class="ha-key"><span>False alarm or missed change</span><span data-ha="hit">Detected change</span></figcaption>
+          </figure>
+          <p data-ha="rule"></p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Try a different test</h2><button class="btn" type="button" data-ha="reset">Reset</button></div>
+          <div class="ha-fields">
+            <label for="ha-size">Batches per sample</label><output for="ha-size" data-ha="size"></output>
+            <input id="ha-size" type="range" min="3" max="30" step="1">
+            <label for="ha-mean">True mean in the lower plot</label><output for="ha-mean" data-ha="mean"></output>
+            <input id="ha-mean" type="range" min="4" max="6" step=".05">
+            <label for="ha-alpha">False alarm rate α</label>
+            <select id="ha-alpha"><option value="1">1%</option><option value="5">5%</option><option value="10">10%</option></select>
+          </div>
+          <div class="ha-results" aria-live="polite">
+            <div><strong>False alarm · α</strong><b data-ha="alpha"></b><p data-ha="false"></p></div>
+            <div><strong>Missed change · β</strong><b data-ha="beta"></b><p data-ha="miss"></p></div>
+            <div><strong>Power · 1 − β</strong><b data-ha="power"></b><p data-ha="detect"></p></div>
+          </div>
+          <details class="ha-calc"><summary>How are the limits calculated?</summary>
+            <p data-ha="formula"></p><p data-ha="math"></p>
+          </details>
+        </section>
+      </div>
+    </div>`;
+    const get = key => el.querySelector(`[data-ha="${key}"]`);
+    const size = el.querySelector('#ha-size'), mean = el.querySelector('#ha-mean'), level = el.querySelector('#ha-alpha');
+    function render() {
+      const result = calculate(+size.value, +mean.value, +level.value);
+      const {n, mu, alpha, se, low, high, beta, power} = result;
+      const changed = mu !== 5;
+      get('size').textContent = n;
+      get('mean').textContent = mu.toFixed(2) + '%';
+      get('plot').innerHTML = chart(result);
+      get('hit').hidden = !changed;
+      get('rule').innerHTML = `Sound the alarm below <strong>${low.toFixed(2)}%</strong> or above <strong>${high.toFixed(2)}%</strong>. Both plots use the same limits.`;
+      get('alpha').textContent = alpha + '%';
+      get('beta').textContent = changed ? pct(beta) : '—';
+      get('power').textContent = changed ? pct(power) : '—';
+      get('false').textContent = `The plant is on target, yet the alarm rings. Each orange tail above holds ${alpha/2}% (Type I error).`;
+      get('miss').textContent = changed ? `The true mean is ${mu}%, yet the average falls between the limits. This is the lower orange area (Type II error).` : 'The plant is on target. There is no change to miss.';
+      get('detect').textContent = changed ? 'The green area is the chance that the alarm catches this change.' : 'Both plots now show the false alarm rate.';
+      get('formula').textContent = `SE = 0.75 / √${n} ≈ ${se.toFixed(4)} percentage points. For a two-sided test at ${alpha}%, z ≈ ${limit[alpha].toFixed(3)}. The limits are 5% ± ${(high-5).toFixed(4)} percentage points.`;
+      get('math').textContent = changed ? `With a true mean of ${mu}%, the limits sit ${((low-mu)/se).toFixed(3)} and ${((high-mu)/se).toFixed(3)} standard errors from the mean. The probability between them is β.` : 'The chance of an average between the limits is 1 − α.';
+    }
+    function set(n=3, mu=4.5, alpha=10) {
+      size.value = n; mean.value = mu; level.value = alpha;
+      render();
+    }
+
+    let last;
+    const player = OptUI.demo(get('demo'), {
+      onStart() { last = ''; get('guide').hidden = false; },
+      onTick(t) {
+        let n=3, mu=4.5, alpha=10, message;
+        if (t < 6) {
+          mu = 5;
+          message = 'The plant is on target in both plots. The two orange tails give a 10% chance of a false alarm.';
+        } else if (t < 13) {
+          mu = 5 - .05*Math.round(10*Math.min(1,(t-6)/5));
+          message = 'The lower curve moves left as the plant drifts to 4.5%. Green shows the chance of catching the change.';
+        } else if (t < 20) {
+          message = 'Three batches miss this shift about 69 times in 100. Watch the orange area in the lower plot.';
+        } else if (t < 27) {
+          alpha = 1;
+          message = 'Allow only 1% false alarms. The limits spread apart and more changes slip through.';
+        } else if (t < 38) {
+          n = 3 + Math.round(24*Math.min(1,(t-27)/9));
+          message = 'Return to 10% and increase the number of batches. Averages become steadier. The orange middle shrinks.';
+        } else {
+          n = 27;
+          message = 'With 27 batches, the test catches almost every shift to 4.5%. The chance of a false alarm stays at 10%.';
+        }
+        const frame = [n,mu,alpha,message].join();
+        if (frame === last) return;
+        last = frame;
+        get('guide').textContent = message;
+        set(n,mu,alpha);
+      }
+    });
+    const events = new AbortController();
+    const {signal} = events;
+    function stop() { player.reset(); get('guide').hidden = true; }
+    for (const control of [size,mean,level]) {
+      control.addEventListener('input', () => {stop(); render();}, {signal});
+    }
+    get('reset').addEventListener('click', () => {stop(); set();}, {signal});
+    set();
+    return () => { events.abort(); player.destroy(); };
+  }
+  window.HypAsphalt = {mount};
+})();
+
+
+/* hypothesis/tests.js */
+// Transport examples. The reference distributions reuse Probability Lab's math engine.
+(() => {
+  'use strict';
+  const {model, quantile, rng} = window.LabMath;
+  const sqrt = Math.sqrt;
+  const fmt = (value, places=2) => value.toFixed(places).replace('-', '−');
+  const mph = v => fmt(v) + ' mph';
+  const variance = v => fmt(v) + ' mph²';
+  const pct = v => fmt(100*v,1) + '%';
+  const prob = (p,alpha) => p < .0001 ? 'p < 0.0001' : p > .99995 && p < 1 ? 'p > 0.9999' : 'p = ' + fmt(p,Math.abs(p-alpha/100)<.00005?6:4);
+  const range = (n,callback) => Array.from({length:n},(_,i)=>callback(i)).join('');
+  const z = model('normal',{mu:0,sigma:1});
+
+  // Use small tails directly for extreme t and z scores. For F, the two tails
+  // need separate cutoffs because the distribution is asymmetric.
+  function reference(name, alpha, right, df) {
+    const tail = right ? alpha : alpha/2;
+    let ref;
+    if (name==='χ²') {
+      const pars = {shape:df/2,rate:.5}, d=model('gamma',pars);
+      ref = {...d, p:x=>1-d.cdf(x), peak:df-2, domain:[48,166], high:quantile('gamma',pars,1-tail)};
+    } else if (name==='F') {
+      const a=551, b=743, pars={alpha:a/2,beta:b/2}, beta=model('beta',pars);
+      const toBeta = x=>a*x/(a*x+b), fromBeta=y=>b*y/(a*(1-y));
+      const cdf = x=>beta.cdf(toBeta(x));
+      ref = {
+        p:x=>2*Math.min(cdf(x),1-cdf(x)),
+        pdf:x=>beta.pdf(toBeta(x))*a*b/(a*x+b)**2,
+        sample:r=>fromBeta(beta.sample(r)),
+        low:fromBeta(quantile('beta',pars,tail)), high:fromBeta(quantile('beta',pars,1-tail)),
+        peak:(a-2)*b/(a*(b+2)), domain:[.70,1.41]
+      };
+    } else if (name==='t') {
+      // df/(df + T²) follows a Beta(df/2, 1/2) law.
+      const pars={alpha:df/2,beta:.5}, beta=model('beta',pars);
+      const chi=model('gamma',{shape:df/2,rate:.5});
+      const critical=sqrt(df*(1/quantile('beta',pars,alpha)-1));
+      ref = {
+        p:x=>beta.cdf(df/(df+x*x)), sample:r=>z.sample(r)/sqrt(chi.sample(r)/df),
+        pdf:x=>Math.exp(-((df+1)/2)*Math.log1p(x*x/df)),
+        low:-critical, high:critical, peak:0, domain:[-4.5,4.5]
+      };
+    } else {
+      const critical = quantile('normal',{mu:0,sigma:1},1-tail);
+      ref = {
+        ...z, p:x=>right ? z.cdf(-x) : 2*z.cdf(-Math.abs(x)),
+        low:right ? undefined : -critical, high:critical, peak:0, domain:[-4.5,4.5]
+      };
+    }
+    return ref;
+  }
+
+  // Each panel shows the observed score on the scale of its own null model.
+  function graph(ref, score, name, dots) {
+    const [start,end]=ref.domain;
+    const lo=Math.min(start,score), hi=Math.max(end,score);
+    const x=v=>18+404*(v-lo)/(hi-lo);
+    const peak=ref.pdf(ref.peak);
+    const y=v=>123-87*ref.pdf(v)/peak;
+    const path=(a,b)=>'M'+range(145,i=>{
+      const v=a+(b-a)*i/144;
+      return x(v).toFixed(2)+','+y(v).toFixed(2)+' ';
+    });
+    const area=(a,b,color,opacity)=>`<path d="${path(a,b)}L${x(b)},123 L${x(a)},123 Z" fill="var(--${color})" opacity="${opacity}"/>`;
+    const cutoff=(v,a,b)=>area(a,b,'orange',.45)+`
+      <path d="M${x(v)} 50 V127" stroke="var(--orange)" stroke-width="1.8" stroke-dasharray="4,4"/>
+      <text x="${x(v)}" y="146" text-anchor="middle">${fmt(v,name==='F'?3:2)}</text>`;
+    const marker=x(score), label=Math.max(68,Math.min(372,marker));
+    const labelText=name+' = '+fmt(score,3);
+    const outside=ref.low===undefined ? 'above '+fmt(ref.high,3) : 'below '+fmt(ref.low,3)+' or above '+fmt(ref.high,3);
+    return `<svg viewBox="0 0 440 156" role="img" aria-label="${labelText}. Rejection region ${outside}.">
+      ${area(lo,hi,'teal',.10)}
+      ${ref.low===undefined?'':cutoff(ref.low,lo,ref.low)}
+      ${cutoff(ref.high,ref.high,hi)}
+      <path d="${path(lo,hi)}" stroke="var(--teal)" fill="none" stroke-width="2.2"/>
+      <path d="M18 123H422" stroke="var(--muted)" stroke-width="1"/>
+      ${dots.filter(d=>d.v>=lo&&d.v<=hi).map(d=>`<circle cx="${x(d.v)}" cy="${123-d.h*(123-y(d.v))}" r="2.6" fill="var(--teal)" opacity=".6"/>`).join('')}
+      <path d="M${marker} 26V123" stroke="currentColor" stroke-width="2"/>
+      <circle cx="${marker}" cy="${y(score)}" r="5" fill="currentColor"/>
+      <text x="${label}" y="18" text-anchor="middle" font-weight="700">${labelText}</text>
+    </svg>`;
+  }
+
+  // Sample visuals show summaries, not invented individual speed readings.
+  const row=(name,value)=>`<div class="ht-row"><span>${name}</span><b>${value}</b></div>`;
+  function speeds(label,baseline,observed,a,b) {
+    const pos=v=>100*(v-a)/(b-a);
+    return row(label,mph(baseline))+`
+      <div class="ht-speed" style="--base:${pos(baseline)}%;--obs:${pos(observed)}%">
+        <i></i><i></i><span>${a} mph</span><span>${b} mph</span>
+      </div>`+row('Difference',mph(observed-baseline));
+  }
+  function spreads(base,value,comparison) {
+    const line=(v,color,dash='')=>{
+      const path=range(151,i=>(12+i*416/150)+','+(94-260/sqrt(v)*Math.exp(-((i/5-15)**2)/(2*v)))+' ');
+      return `<path d="M${path}" fill="none" stroke="var(--${color})" stroke-width="2.7" ${dash}/>`;
+    };
+    return row(comparison,variance(base))+`
+      <svg viewBox="0 0 440 104" role="img" aria-label="Two normal curves with equal centres and variances ${base} and ${value}.">
+        <path d="M12 94H428" stroke="var(--line)"/>
+        ${line(value,'orange')}${line(base,'teal','stroke-dasharray="6,4"')}
+      </svg><small>Speed relative to each mean. The dashed line shows ${comparison==='Benchmark'?'the benchmark':'speeds before repeal'}. The solid line shows your sample.</small>`;
+  }
+  function voteBar(label,n,x) {
+    return row(label+' · '+x+' of '+n,pct(x/n))+`<div class="ht-vote"><i style="width:${100*x/n}%"></i></div>`;
+  }
+  // A deliberately illustrative sample. Moving the slider shifts every
+  // within-car difference equally, so the standard deviation is unchanged.
+  const offsets=[-.08,.15,-.21,.04,.30,-.04,.12,-.15,-.30,.08,.21,-.12,.36,-.26,.18,-.36,.26,-.18,.06,-.06];
+  const sd=sqrt(offsets.reduce((sum,v)=>sum+v*v,0)/19);
+  function pairs(value) {
+    const diffs=offsets.map(d=>value+d);
+    const count=diffs.filter(d=>d>1e-8).length;
+    return row('Cars where A wore more',count+' of 20')+`
+      <svg viewBox="0 0 440 111" role="img" aria-label="One bar per car. Bars above zero show more wear on A. Below zero, B wore more.">
+        <path d="M12 55H428" stroke="var(--muted)"/>
+        ${diffs.map((d,i)=>`<rect x="${17+i*20.55}" y="${55-85*Math.max(0,d)}" width="11" height="${85*Math.abs(d)}" rx="2" fill="var(--${d>0?'teal':'orange'})"/>`).join('')}
+      </svg><small>Above zero · A wore more. Below zero · B wore more.</small>`;
+  }
+
+  const examples = {
+    z:{
+      label:'Mean · z', title:'Is the average speed 59.5 mph?',
+      intro:[
+        'We measured the speeds of <strong>1,296 vehicles</strong>.',
+        'The dashed mark shows the claimed average of <strong>59.5 mph</strong>.',
+        'The orange dot shows the average we measured.',
+        'Move it to see when the gap looks too big to explain by sampling alone.'
+      ],
+      formula:'z = (x̄ − μ₀) / (σ / √n)',
+      gloss:'Here σ is the known spread of individual speeds. Divide the gap by the standard error to count how many typical steps it spans.',
+      heading:'Road speeds', slider:'Sample average', limits:[58.5,60.5,.01], domain:[-7,7], initial:58.86, target:59.5, display:mph,
+      null:'μ = 59.5', alternative:'μ ≠ 59.5',
+      calculate(x) {
+        const se=5.5/36;
+        return {name:'z', score:(x-59.5)/se, sample:speeds('Claimed average',59.5,x,58,61),
+          detail:'1,296 vehicles · known standard deviation 5.5 mph',
+          steps:`SE = 5.5 / √1296 ≈ ${fmt(se,4)} mph<br>z = (${fmt(x)} − 59.5) / SE`,
+          ci:[x,se,'mean speed','mph'],
+          yes:`The mean speed appears ${x>59.5?'above':'below'} 59.5 mph.`,
+          no:'The data are consistent with a mean speed of 59.5 mph.'};
+      },
+      cue:'Move the sample average toward the claim. Watch the score approach zero.'
+    },
+    t:{
+      label:'Mean · t', title:'What if we measured fewer cars?',
+      intro:[
+        'We want to check a claim of <strong>60 mph</strong>.',
+        'We estimate the spread of speeds from the sample, so we use a <strong>t test</strong>.',
+        'Keep the average and spread fixed.',
+        'Switch from 1,296 cars to 36 and see how much less precise the average becomes.'
+      ],
+      formula:'t = (x̄ − μ₀) / (s / √n)',
+      gloss:'The sample spread s is 4.41 mph. More independent cars make the standard error s / √n smaller.',
+      heading:'Indiana roads', slider:'Sample average', limits:[58.5,60.5,.01], domain:[-13,5], initial:58.86, target:58.86, display:mph,
+      option:'Vehicles measured', choices:[['1296','1,296 cars'],['36','36 cars']],
+      null:'μ = 60', alternative:'μ ≠ 60',
+      calculate(x,option) {
+        const n=Number(option), se=4.41/sqrt(n);
+        return {name:'t',df:n-1,score:(x-60)/se, sample:speeds('Claimed average',60,x,58,62),
+          detail:`Sample standard deviation 4.41 mph · SE ${fmt(se,4)} mph`,
+          steps:`SE = 4.41 / √${n} = ${fmt(se,4)} mph<br>t = (${fmt(x)} − 60) / SE`,
+          ci:[x,se,'mean speed','mph'],
+          yes:`The sample points to a mean speed ${x>60?'above':'below'} 60 mph.`,
+          no:'This sample gives too little evidence to rule out 60 mph.'};
+      },
+      cue:'With 36 cars, the same gap is only 1.55 standard errors from the claim.'
+    },
+    variance:{
+      label:'Variance · χ²', title:'Are speeds more spread out?',
+      intro:[
+        'Two roads can have the same average speed but very different traffic.',
+        '<strong>Variance</strong> measures how far individual speeds spread around their average.',
+        'Here we ask only whether the variance <strong>exceeds 20 mph²</strong>.',
+        'Move the slider and watch the solid curve widen.'
+      ],
+      formula:'χ² = (n − 1) s² / σ₀²',
+      gloss:'Compare sample variance s² with the benchmark σ₀². The chi-square test assumes independent, normally distributed speeds.',
+      heading:'100 vehicles', slider:'Sample variance', limits:[12,32,.01], initial:19.51, target:27, display:variance,
+      null:'σ² ≤ 20', alternative:'σ² > 20', right:true,
+      calculate(x) {
+        return {name:'χ²',df:99, score:99*x/20, sample:spreads(20,x,'Benchmark'),
+          steps:`Degrees of freedom = 100 − 1 = 99<br>χ² = 99 × ${fmt(x)} / 20`,
+          yes:'The data suggest that speed variance exceeds 20 mph².',
+          no:'There is too little evidence that variance exceeds 20 mph².'};
+      },
+      cue:'Increase the spread. Only large values count against this claim.'
+    },
+    share:{
+      label:'Proportion · z', title:'Do more than 20% take public transport?',
+      intro:[
+        'Each dot represents one of <strong>100 commuters</strong>.',
+        'A filled dot means the person takes public transport.',
+        'We want to know whether the share in the whole city is <strong>above 20%</strong>.',
+        'Add riders to see how much evidence a larger count gives us.'
+      ],
+      formula:'z = (p̂ − p₀) / √[p₀(1 − p₀) / n]',
+      gloss:'p̂ is the share we saw. The benchmark p₀ = 0.20 tells us how much variation to expect if the share is 20%.',
+      heading:'Commuter survey', slider:'Riders out of 100', limits:[8,40,1], domain:[-4.5,5.5], initial:28, target:20, display:x=>x+' riders',
+      null:'p ≤ 0.20', alternative:'p > 0.20', right:true,
+      calculate(x) {
+        return {name:'z', score:(x/100-.20)/.04,
+          sample:row('Share in the sample',x+'%')+`<div class="ht-dots" aria-hidden="true">${range(100,i=>i<x?'<i class="ht-yes"></i>':'<i></i>')}</div>`,
+          detail:`${x} riders · ${100-x} other commuters`,
+          steps:`p̂ = ${x} / 100 = ${fmt(x/100)}<br>SE = √(0.20 × 0.80 / 100) = 0.04<br>z = (${fmt(x/100)} − 0.20) / 0.04`,
+          note:'This normal approximation uses the benchmark in the standard error. We expect 20 riders and 80 others under the benchmark.',
+          yes:'The survey suggests that more than 20% use public transport.',
+          no:'The survey gives too little evidence that the share exceeds 20%.'};
+      },
+      cue:'Remove riders until the count matches the benchmark of 20.'
+    },
+    independent:{
+      label:'Independent means', title:'Did average speed change?',
+      intro:[
+        'We measured <strong>744 vehicles before</strong> a speed limit was lifted and <strong>552 after</strong>.',
+        'Different vehicles make up the two samples.',
+        'We subtract the earlier average from the later one.',
+        'A clear gap shows a change in speed, but weather or traffic could also explain it.'
+      ],
+      formula:'z = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)',
+      gloss:'Each independent group adds uncertainty. The normal approximation works well for these large samples.',
+      heading:'Before and after', slider:'Average after repeal', limits:[56.5,61,.01], domain:[-5.5,15], initial:60.48, target:57.65, display:mph,
+      option:'Method', choices:[['z','Large-sample z'],['welch','Welch’s t'],['pooled','Pooled t']],
+      null:'μ₁ = μ₂', alternative:'μ₁ ≠ μ₂',
+      calculate(x,option) {
+        const a=19.1/552,b=16.4/744, common=(551*19.1+743*16.4)/1294;
+        const pooled=option==='pooled', name=option==='z'?'z':'t';
+        const se=pooled?sqrt(common*(1/552+1/744)):sqrt(a+b);
+        const df=pooled?1294:(a+b)**2/(a*a/551+b*b/743);
+        const formula=pooled?'t = (x̄₁ − x̄₂) / √[sₚ²(1/n₁ + 1/n₂)]':'t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)';
+        const gloss=pooled?'Use a pooled variance sₚ² only if the two populations have equal variance.':'Welch’s test allows different variances. It adjusts the degrees of freedom to reflect both samples.';
+        const seWork=pooled?`sₚ² = (551 × 19.1 + 743 × 16.4) / 1294 ≈ ${fmt(common,3)}<br>SE = √[sₚ²(1/552 + 1/744)]`:'SE = √(19.1 / 552 + 16.4 / 744)';
+        return {name,df:name==='t'?df:undefined,score:(x-57.65)/se,
+          equation:name==='t'?[formula,gloss]:null,
+          sample:speeds('Before repeal',57.65,x,56,62),
+          detail:'Sample variances · before 16.4 mph² · after 19.1 mph²',
+          steps:`${seWork} ≈ ${fmt(se,4)} mph<br>${name} = (${fmt(x)} − 57.65) / SE`,
+          ci:[x-57.65,se,'change','mph'],
+          note:option==='welch'?'With a = 19.1/552 and b = 16.4/744, the degrees of freedom are (a + b)² / (a²/551 + b²/743).':'',
+          yes:`Mean speed appears ${x>57.65?'higher':'lower'} after repeal.`,
+          no:'The data do not establish a change in mean speed.'};
+      },
+      cue:'Bring the two averages together. A smaller gap is easier to explain by chance.'
+    },
+    paired:{
+      label:'Paired means', title:'Which tyre wears faster?',
+      intro:[
+        'Each of <strong>20 cars</strong> tries both tyres, A and B.',
+        'Subtract B’s wear from A’s wear on the <strong>same car</strong>.',
+        'Each bar shows one car’s difference in millimetres.',
+        'The paired t test checks whether the average difference is zero.'
+      ],
+      formula:'t = d̄ / (s<sub>d</sub> / √n)',
+      gloss:'d̄ is the average of the differences. Their spread is s<sub>d</sub>. We have 20 independent pairs, even though we measured 40 tyres.',
+      heading:'Illustrative wear data', slider:'Average difference, A − B', limits:[-.24,.24,.01], domain:[-5.5,5.5], initial:.12, target:0, display:x=>fmt(x)+' mm',
+      null:'μ<sub>d</sub> = 0', alternative:'μ<sub>d</sub> ≠ 0',
+      calculate(x) {
+        const se=sd/sqrt(20);
+        return {name:'t', df:19, score:x/se, sample:pairs(x),
+          steps:`SE = s<sub>d</sub> / √20 ≈ ${fmt(sd,4)} / √20 ≈ ${fmt(se,4)} mm<br>t = ${fmt(x)} / SE`,
+          ci:[x,se,'mean wear difference','mm'],
+          note:'These are illustrative differences. The paired t test assumes independent cars and approximately normal differences.',
+          yes:`Tyre ${x>0?'A':'B'} appears to wear faster on average.`,
+          no:'These pairs give too little evidence of a difference in average wear.'};
+      },
+      cue:'Slide the gaps toward a mean of zero. Individual cars can still show differences.'
+    },
+    proportions:{
+      label:'Two proportions', title:'Who supports free public transport?',
+      intro:[
+        'In the confidence intervals survey, <strong>351 of 605 riders</strong> said yes.',
+        'Compare them with <strong>195 car users</strong>.',
+        'The two bars show the shares who said yes.',
+        'If both groups had equal support, how surprising would this gap be?'
+      ],
+      formula:'z = (p̂₁ − p̂₂) / √[p̂(1 − p̂)(1/n₁ + 1/n₂)]',
+      gloss:'To test equal support, pool the votes. The combined share p̂ is all yes votes divided by everyone surveyed.',
+      heading:'Survey results', slider:'Car users saying yes', limits:[20,165,1], domain:[-7.5,12.5], initial:41, target:113, display:x=>x+' of 195',
+      null:'p₁ = p₂', alternative:'p₁ ≠ p₂',
+      calculate(x) {
+        const d=351/605-x/195,p=(351+x)/800,se=sqrt(p*(1-p)*(1/605+1/195));
+        return {name:'z', score:d/se,
+          sample:voteBar('Riders',605,351)+voteBar('Car users',195,x),
+          detail:`Riders minus car users · ${fmt(100*d,1)} percentage points`,
+          steps:`p̂ = (351 + ${x}) / 800 = ${fmt(p,5)}<br>SE = √[p̂(1 − p̂)(1/605 + 1/195)] ≈ ${fmt(se,5)}<br>z = (351/605 − ${x}/195) / SE`,
+          note:'The two groups are independent. For a confidence interval on their gap, estimate each group’s spread separately.',
+          yes:`Support appears higher among ${d>0?'transit riders':'car users'}.`,
+          no:'The survey does not establish a difference in support.'};
+      },
+      cue:'Add yes votes among car users until the two bars nearly match.'
+    },
+    ratio:{
+      label:'Two variances · F', title:'Did speeds become more or less varied?',
+      intro:[
+        'Compare the <strong>spread of speeds</strong> before and after the speed limit was lifted.',
+        'Divide the later variance by the earlier one.',
+        'Equal variances give a <strong>ratio of 1</strong>.',
+        'Either a very high or a very low ratio can signal a change.'
+      ],
+      formula:'F = s²<sub>after</sub> / s²<sub>before</sub>',
+      gloss:'The F test assumes independent samples from normal populations. With 552 and 744 observations, the degrees of freedom are 551 and 743.',
+      heading:'Variation in speed', slider:'Variance after repeal', limits:[12,23,.1], initial:19.1, target:16.4, display:variance, level:10,
+      null:'σ₁² = σ₂²', alternative:'σ₁² ≠ σ₂²',
+      calculate(x) {
+        return {name:'F',score:x/16.4,sample:spreads(16.4,x,'Before repeal'),
+          steps:`F = ${fmt(x,1)} / 16.4<br>Numerator df = 552 − 1 = 551<br>Denominator df = 744 − 1 = 743`,
+          note:'At the lecture values, p ≈ 0.0541. A 10% rule rejects equal variances, while a 5% rule needs stronger evidence. Choose the rule before collecting data.',
+          yes:`Speeds appear ${x>16.4?'more':'less'} spread out after repeal.`,
+          no:'The evidence falls short of showing a change in variance.'};
+      },
+      cue:'Bring the two spreads together. The ratio moves toward one.'
+    }
+  };
+
+  function work(data, ref, item, alpha) {
+    const df=data.df==null?'':` · ${fmt(data.df,Number.isInteger(data.df)?0:1)} degrees of freedom`;
+    const cut=item.right
+      ? `Reject at or above ${fmt(ref.high,3)}. The p-value is the area to the right of the observed score.`
+      : `Reject at or below ${fmt(ref.low,3)} or at or above ${fmt(ref.high,3)}. The p-value doubles the smaller tail area.`;
+    let interval='';
+    if(data.ci) {
+      const [estimate,se,label,unit]=data.ci, error=ref.high*se;
+      interval=`<p>The ${100-alpha}% confidence interval for the ${label} is <strong>${fmt(estimate-error,3)} to ${fmt(estimate+error,3)} ${unit}</strong>.</p>`;
+    }
+    return `<div class="ht-math">${data.steps} ≈ ${fmt(data.score,3)}${df}</div>
+      <p>${cut}</p>${interval}${data.note?'<p>'+data.note+'</p>':''}`;
+  }
+
+  function mount(el,route) {
+    const ids=route==='one-sample'?['z','t','variance','share']:['independent','paired','proportions','ratio'];
+    el.innerHTML=`<div class="ht-lab">
+      <div class="controls ht-cases" role="group" aria-label="Choose a test">
+        ${ids.map(id=>`<button type="button" class="btn" data-ht-case="${id}">${examples[id].label}</button>`).join('')}
+      </div>
+      <h1></h1><div data-ht="intro"></div>
+      <div class="ht-player"><div data-ht="demo"></div><span data-ht="cue" aria-live="polite"></span></div>
+      <div class="lesson-grid">
+        <section class="panel">
+          <div class="panel-head"><h2 data-ht="heading"></h2><button class="btn" type="button" data-ht="reset">Reset</button></div>
+          <div data-ht="sample"></div>
+          <div class="ht-settings">
+            <div class="ht-row"><label for="ht-value" data-ht="label"></label><output for="ht-value" data-ht="value"></output></div>
+            <input id="ht-value" type="range">
+            <div class="ht-row"><label for="ht-option" data-ht="option"></label><select id="ht-option"></select></div>
+            <div class="ht-row"><label for="ht-alpha">Significance level α</label><select id="ht-alpha"><option value="1">1%</option><option value="5">5%</option><option value="10">10%</option></select></div>
+          </div>
+        </section>
+        <section class="panel">
+          <h2 data-ht="question"></h2>
+          <div data-ht="claims"></div>
+          <figure>
+            <div data-ht="chart"></div>
+            <figcaption><span>Solid mark · your score</span><span>Dashed lines · cutoffs</span></figcaption>
+          </figure>
+          <div data-ht="result" aria-live="polite" aria-atomic="true"></div>
+          <details class="ht-work"><summary>Show the calculation</summary><div data-ht="work"></div></details>
+        </section>
+      </div>
+    </div>`;
+    const get=key=>el.querySelector(`[data-ht="${key}"]`);
+    const slider=el.querySelector('#ht-value'), option=el.querySelector('#ht-option'), level=el.querySelector('#ht-alpha');
+    const buttons=[...el.querySelectorAll('[data-ht-case]')], details=el.querySelector('.ht-work');
+    let id,item,ref,data,dots=[],random;
+
+    function render() {
+      const x=Number(slider.value), alpha=Number(level.value);
+      data=item.calculate(x,option.value);
+      ref=reference(data.name,alpha/100,item.right,data.df);
+      if(item.domain)ref.domain=item.domain;
+      const p=ref.p(data.score), reject=p<=alpha/100;
+      const [formula,meaning]=data.equation||[item.formula,item.gloss];
+      get('intro').querySelector('.intro-equation').innerHTML=formula;
+      get('intro').querySelector('.intro-gloss').innerHTML=meaning;
+      get('sample').innerHTML=data.sample+(data.detail?'<small>'+data.detail+'</small>':'');
+      get('value').textContent=item.display(x);
+      slider.setAttribute('aria-valuetext',item.display(x));
+      get('chart').innerHTML=graph(ref,data.score,data.name,dots);
+      get('result').innerHTML=`<div class="ht-decision">
+        <div class="ht-row"><strong>${reject?'Reject H₀':'Do not reject H₀'}</strong><b>${prob(p,alpha)}</b></div>
+        <p>${reject?data.yes:data.no}</p>
+        <small>${reject?'The p-value is at or below':'The p-value is above'} the ${alpha}% threshold.</small>
+      </div>`;
+      get('work').innerHTML=work(data,ref,item,alpha);
+    }
+    function select(next) {
+      id=next;
+      item=examples[id];
+      dots=[];
+      get('cue').textContent='';
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.htCase===id)));
+      el.querySelector('h1').textContent=item.title;
+      get('intro').innerHTML=window.OptUI.intro(item.intro,item.formula,item.gloss);
+      get('heading').textContent=item.heading;
+      get('label').textContent=item.slider;
+      get('question').textContent=item.right?'At the benchmark':'If H₀ were true';
+      get('claims').innerHTML=`<span><b>H₀</b> ${item.null}</span><span><b>H₁</b> ${item.alternative}</span>`;
+      el.querySelector('figcaption span:last-child').textContent=item.right?'Dashed line · cutoff':'Dashed lines · cutoffs';
+      const [min,max,step]=item.limits;
+      Object.assign(slider,{min,max,step,value:item.initial});
+      option.parentElement.hidden=!item.choices;
+      option.innerHTML=(item.choices||[]).map(([v,label])=>`<option value="${v}">${label}</option>`).join('');
+      get('option').textContent=item.option||'';
+      level.value=String(item.level||5);
+      details.open=false;
+      render();
+    }
+
+    // Sample scores from the reference law, then change one observed summary.
+    // The points are simulated, while the p-value always uses the analytic law.
+    const demo=window.OptUI.demo(get('demo'),{
+      onStart(){
+        select(id);
+        random=rng('hypothesis-demo-'+id);
+        get('result').setAttribute('aria-live','off');
+      },
+      onTick(t,prev) {
+        const progress=Math.min(1,Math.max(0,(t-13)/8),Math.max(0,(36-t)/8));
+        const step=item.limits[2];
+        const next=Math.round((item.initial+(item.target-item.initial)*progress)/step)*step;
+        const n=id==='t'&&t>=13&&t<32?'36':'1296';
+        const changedN=id==='t' && option.value!==n;
+        const alpha=String(id==='ratio'&&t>=36&&t<41?5:item.level||5);
+        const changed=Math.abs(Number(slider.value)-next)>1e-8||changedN||level.value!==alpha;
+        if(changed) {
+          if(changedN) {option.value=n;dots=[];}
+          slider.value=next;
+          level.value=alpha;
+          render();
+        }
+        if(t<13||id==='t') {
+          const elapsed=id!=='t'||t<13?t:t<32?t-13:t-32;
+          const count=Math.ceil(Math.min(elapsed,13)*12);
+          while(dots.length<count) dots.push({v:ref.sample(random),h:random()});
+          get('chart').innerHTML=graph(ref,data.score,data.name,dots);
+        }
+        const cue=t<13?'Each dot is a simulated score if the benchmark holds. Compare them with your solid mark.'
+          : t<(id==='t'?32:28)?item.cue
+          : t<36?'Return to the starting values. Watch the score move back.'
+          : id==='ratio'&&t<41?'At 5%, the same ratio falls inside the cutoffs.'
+          : 'Compare the p-value with the chosen threshold to check the decision.';
+        if(get('cue').textContent!==cue)get('cue').textContent=cue;
+        if(t>=40&&prev<40)details.open=true;
+      },
+      onFinish(){
+        get('result').setAttribute('aria-live','polite');
+        get('cue').textContent='The dots show simulated scores. Move the slider to try your own example.';
+      }
+    });
+    function stop() {
+      demo.reset();
+      dots=[];
+      get('cue').textContent='';
+      get('result').setAttribute('aria-live','polite');
+    }
+    const events=new AbortController();
+    const listen=(control,type,action)=>control.addEventListener(type,action,{signal:events.signal});
+    buttons.forEach(b=>listen(b,'click',()=>{stop();select(b.dataset.htCase);}));
+    listen(get('reset'),'click',()=>{stop();select(id);});
+    for (const control of [slider,option,level]) listen(control,'input',()=>{stop();render();});
+    for (const control of [option,level]) listen(control,'change',()=>{stop();render();});
+    select(ids[0]);
+    return ()=>{events.abort();demo.destroy();};
+  }
+  window.HypTests={mount};
+})();
+
+
+/* hypothesis/nonparametric.js */
+(() => {
+  'use strict';
+
+  // Illustrative pairs. A rider's change has the same size in either direction.
+  const trips = [[22, 3], [31, 1], [17, 2], [25, 4], [28, 2], [33, 5], [21, 1], [26, 3]];
+  const options = [['shorter', 'Shorter', -1], ['tie', 'Tie', 0], ['longer', 'Longer', 1]];
+  const initial = '-------+';
+  const signs = {shorter: '-', tie: '=', longer: '+'};
+
+  // Each of the 2^n possible sequences of independent fair signs is equally likely.
+  // Count both tails directly so they never double-count the middle bar.
+  function signTest(pairs) {
+    const k = pairs.split('-').length - 1;
+    const longer = pairs.split('+').length - 1;
+    const n = k + longer;
+    const total = 2 ** n;
+    let ways = 1, extreme = 0;
+    const bars = [];
+    for (let x = 0; x <= n; x++) {
+      const inTail = Math.abs(2 * x - n) >= Math.abs(2 * k - n);
+      if (inTail) extreme += ways;
+      bars.push({x, inTail, probability: ways / total});
+      ways = ways * (n - x) / (x + 1);
+    }
+    return {k, longer, n, ties: pairs.length - n, total, extreme, bars, p: n ? extreme / total : null};
+  }
+
+  function chart({k, n, bars, p}) {
+    if (!n) return '<div class="hn-empty">Every trip took the same time. Change one pair to see the chart.</div>';
+    const top = n <= 2 ? .5 : n <= 4 ? .4 : n <= 6 ? .35 : .3;
+    const y = prob => 185 - (140 * prob / top);
+    const step = 432 / (n + 1);
+    const x = count => 56 + step * (count + .5);
+    const width = Math.min(64, step * .7);
+    const mark = Math.max(100, Math.min(426, x(k)));
+    const desc = `With ${n} independent fair signs, each bar gives the chance of that many shorter trips. Observed ${k}. The shaded tails sum to ${p}.`;
+    return `<svg viewBox="0 0 500 249" role="img" aria-label="${desc}">
+      <g fill="var(--muted)" text-anchor="end" font-size="16">
+        ${[0, .1, .2, .3, .4, .5].filter(prob => prob <= top).map(prob => `
+          <path d="M56 ${y(prob)}H488" stroke="var(--grid)"/>
+          <text x="49" y="${y(prob)+5}">${Math.round(100*prob)}%</text>`).join('')}
+      </g>
+      <g text-anchor="middle" fill="currentColor" font-size="17">
+        ${bars.map(bar => `<g>
+          <title>${bar.x} shorter · ${+(100 * bar.probability).toFixed(2)}%</title>
+          <rect x="${x(bar.x)-width/2}" y="${y(bar.probability)}" width="${width}" height="${185-y(bar.probability)}"
+            fill="${bar.inTail ? 'var(--teal)' : 'var(--line)'}" rx="1.5"/>
+          <text x="${x(bar.x)}" y="209" font-weight="${k === bar.x ? '750' : '400'}">${bar.x}</text>
+        </g>`).join('')}
+        <text x="272" y="240">Number of shorter trips</text>
+        <text x="${mark}" y="22" font-weight="700">${k} observed</text>
+      </g>
+      <path d="M${x(k)} 29V${y(bars[k].probability)-6}" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="${x(k)}" cy="${y(bars[k].probability)-5}" r="4.5" fill="currentColor"/>
+    </svg>`;
+  }
+
+  const methods = [
+    ['Sign test', 'Did more riders get faster or slower?', 'Count the directions of paired changes. Leave out ties.'],
+    ['Median test', 'Do groups have different middle values?', 'Count observations above and below the combined median in each group.'],
+    ['Mann–Whitney U test', 'Does one route tend to get higher ratings?', 'Rank the ratings from two independent groups together and compare their ranks.'],
+    ['Wilcoxon signed-rank test', 'Do the same riders save time?', 'Rank the sizes of paired changes, then use their signs. This test assumes symmetric differences.'],
+    ['Kruskal–Wallis test', 'Do ratings differ across three routes?', 'Rank all ratings together and compare independent groups. A follow-up test can tell which groups differ.'],
+    ['χ² goodness-of-fit test', 'Are travel modes split as expected?', 'Compare observed counts with expected counts for each mode. Each traveller counts once.']
+  ];
+
+  const scenes = [
+    [0, '----++++', 'Start with four shorter trips and four longer ones. An even split puts the marker in the middle.'],
+    [5, '-----+++', 'Rider 5 saves two minutes. Now five trips are shorter.'],
+    [9, '------++', 'Rider 6 saves five minutes. Each rider contributes one sign, however many minutes they save.'],
+    [14, '-------+', 'Seven trips are shorter. The two green ends together still cover about 7% of the possibilities.'],
+    [20, '--------', 'Now all eight are shorter. Only two patterns are this uneven, all shorter or all longer.'],
+    [26, '-------=', 'Rider 8 ties. We leave that pair out. All seven remaining riders still agree.'],
+    [32, '------+=', 'Change one trip to longer. Six out of seven now agree. The p-value climbs above 5%.'],
+    [38, '++++++-=', 'Reverse every change. The marker jumps to the left. The two-sided p-value stays the same.']
+  ];
+
+  function mount(el) {
+    el.innerHTML = `<div class="hyp-np">
+      <h1>Did the bus trip get shorter?</h1>
+      ${OptUI.intro([
+        'Each of eight riders times their usual trip <strong>before and after</strong> a timetable change.',
+        'The <strong>sign test</strong> counts how many trips got shorter or longer and skips ties.',
+        'Imagine each rider’s direction is as unpredictable as an independent <strong>fair coin toss</strong>.',
+        'How often would we see a split this uneven in either direction?'
+      ], 'Under H₀, K ∼ Binomial(n, ½)', 'K counts shorter trips among n pairs without ties. Each direction has a 50% chance under the null hypothesis.')}
+      <div class="hn-player">
+        <div data-hn="demo"></div><p data-hn="guide" hidden></p>
+      </div>
+      <div class="lesson-grid hn-lab">
+        <section class="panel">
+          <div class="panel-head"><h2>Change a trip</h2>
+            <div class="controls">
+              <button type="button" class="btn" data-hn="flip">Reverse changes</button>
+              <button type="button" class="btn" data-hn="reset">Reset</button>
+            </div>
+          </div>
+          <div class="hn-labels" aria-hidden="true"><span>Rider</span><span>Before → After<span class="hn-unit"> (min)</span></span><span>Change</span></div>
+          <div data-hn="rows">
+            ${trips.map(([time], i) => `<div class="hn-row" data-rider="${i+1}">
+              <span class="hn-id"><span class="hn-sr">Rider </span>${i+1}</span>
+              <span class="hn-times"><span class="hn-sr">Before </span>${time} → <span class="hn-sr">after </span><b></b> <span>min</span></span>
+              <div role="group" aria-label="Rider ${i+1}">
+                ${options.map(([key, text, d]) => `<button type="button" data-sign="${key}"
+                  aria-label="Rider ${i+1}, ${text.toLowerCase()}, ${time + trips[i][1] * d} minutes">${text}</button>`).join('')}
+              </div>
+            </div>`).join('')}
+          </div>
+          <p data-hn="counts"></p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>What if both directions were equally likely?</h2></div>
+          <figure>
+            <div data-hn="plot"></div>
+            <figcaption data-hn="tail"></figcaption>
+          </figure>
+          <div class="hn-result" aria-live="polite" aria-atomic="true">
+            <strong data-hn="p"></strong>
+            <p data-hn="decision"></p>
+          </div>
+          <details data-hn="detail"><summary>How do we get this p-value?</summary>
+            <p data-hn="calc"></p>
+          </details>
+        </section>
+      </div>
+      <section class="panel hn-methods">
+        <h2>Which nonparametric test fits?</h2>
+        <div class="hn-list">${methods.map(([test, question, why]) => `
+          <div><h3>${test}</h3><p><strong>${question}</strong> ${why}</p></div>`).join('')}
+        </div>
+      </section>
+    </div>`;
+
+    const get = key => el.querySelector(`[data-hn="${key}"]`);
+    const rows = [...get('rows').children];
+    let current = '';
+
+    function render(pairs) {
+      rows.forEach((row, i) => {
+        row.classList.toggle('hn-change', !!current && current[i] !== pairs[i]);
+        const [before, delta] = trips[i];
+        const sign = pairs[i];
+        row.querySelector('b').textContent = before + (sign === '-' ? -delta : sign === '+' ? delta : 0);
+        for (const button of row.querySelectorAll('button')) {
+          button.setAttribute('aria-pressed', String(signs[button.dataset.sign] === sign));
+        }
+      });
+      current = pairs;
+      const result = signTest(pairs);
+      const {k, longer, ties, n, p, total, extreme} = result;
+      get('counts').textContent = `${k} shorter · ${longer} longer · ${ties} ${ties === 1 ? 'tie' : 'ties'}`;
+      get('plot').innerHTML = chart(result);
+      get('tail').hidden = get('detail').hidden = !n;
+      if (!n) {
+        get('p').textContent = 'No p-value';
+        get('decision').textContent = 'All eight pairs are ties. There are no directions to compare.';
+        get('calc').textContent = get('tail').textContent = '';
+        return;
+      }
+      const low = Math.min(k, longer), high = Math.max(k, longer);
+      const range = low === 0 ? `0 or ${n}` : `0–${low} or ${high}–${n}`;
+      get('tail').textContent = p === 1
+        ? 'Every split is at least this uneven. All bars count.'
+        : `Green bars show both extremes, ${range} shorter trips.`;
+      get('p').textContent = `p = ${p}`;
+      get('decision').textContent = p <= .05
+        ? `Reject H₀ at 5%. The data suggest that ${k > longer ? 'shorter' : 'longer'} trips are more likely.`
+        : 'Fail to reject H₀ at 5%. We have too little evidence to say one direction is more likely.';
+      get('calc').innerHTML = `For ${n} ${n === 1 ? 'pair' : 'pairs'} without ties, there are 2<sup>${n}</sup> = ${total} equally likely patterns under H₀. Of those, ${extreme} are at least as uneven as this split. The exact two-sided p-value is ${extreme} ÷ ${total} = ${p}.`;
+    }
+
+    let scene;
+    const player = OptUI.demo(get('demo'), {
+      onStart() { scene = null; get('guide').hidden = false; },
+      onTick(t) {
+        const next = scenes.findLast(([start]) => t >= start);
+        if (scene === next) return;
+        scene = next;
+        get('guide').textContent = next[2];
+        render(next[1]);
+      }
+    });
+
+    function change(next) {
+      player.reset();
+      get('guide').hidden = true;
+      render(next);
+    }
+
+    const events = new AbortController();
+    const {signal} = events;
+    get('rows').addEventListener('click', event => {
+      const button = event.target.closest('button[data-sign]');
+      if (!button) return;
+      const i = Number(button.closest('[data-rider]').dataset.rider) - 1;
+      change(current.slice(0, i) + signs[button.dataset.sign] + current.slice(i + 1));
+    }, {signal});
+    get('reset').addEventListener('click', () => change(initial), {signal});
+    get('flip').addEventListener('click', () => change(current.replace(/[+-]/g, s => s === '+' ? '-' : '+')), {signal});
+
+    render(initial);
+    return () => { events.abort(); player.destroy(); };
+  }
+
+  window.HypNonparametric = {mount};
+})();
+
+
 /* confidence/study.js */
 (() => {
   'use strict';
@@ -5595,6 +6996,7 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
   ];
   function downloads(el) {
     const files = [
+      ['Hypothesis testing', 'hypothesis-testing.pdf', '76 slides · Lecture map and worked answers', 'hypothesis', 'Explore hypothesis tests'],
       ['Confidence intervals & sample size', 'confidence-intervals.pdf', '48 slides · Based on the lecture by Vishal Mahajan', 'confidence', 'Explore intervals'],
       ['Important Distributions I', 'distributions-I.pdf', 'Discrete random variables', 'lab/discrete', 'Explore counts'],
       ['Important Distributions II', 'distributions-II.pdf', 'Continuous random variables', 'lab/normal', 'Explore measurements'],
@@ -5607,6 +7009,7 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
       </section>`).join('')}</div>`;
   }
 
+  function makeQuiz(questions, title) {
   const attempts = questions.map(() => ({ value: '', status: '', explanation: false }));
   let current = 0;
   function exercises(el) {
@@ -5614,7 +7017,7 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
     const { signal } = listeners;
     el.innerHTML = `
       <section class="study-page study-practice">
-        <header class="study-heading"><h1>Confidence interval exercises</h1>
+        <header class="study-heading"><h1>${title}</h1>
         <a class="ci-switch" href="#challenges">Distribution questions →</a></header>
         <div class="study-quiz panel">
           <div class="study-quiz-bar">
@@ -5705,7 +7108,10 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
     showQuestion(current, false);
     return () => listeners.abort();
   }
-  window.CIStudy = {mount: exercises, downloads};
+  return exercises;
+  }
+  window.CIStudy = {mount: makeQuiz(questions, 'Confidence interval exercises'), downloads};
+  window.HypQuiz = {mount: makeQuiz(window.HypPractice, 'Hypothesis testing exercises')};
 })();
 
 
@@ -5713,30 +7119,45 @@ globalThis.DiscreteLab={names,mount,dispose,setHide};
 (() => {
   'use strict';
   const pages = {};
-  const lessons = [
+  const groups = { downloads: 'downloads' };
+  const intervals = [
     ['confidence', 'Sampling', window.CoverageLab],
     ['normal', 'Normal curve', window.NormalLab],
     ['cases', 'Transport examples', window.CasesLab],
     ['planner', 'Sample size', window.PlannerLab],
     ['exercises', 'Exercises', window.CIStudy]
   ];
-  for (const [index, [id, title, module]] of lessons.entries()) {
-    pages[id] = [title + ' · Confidence intervals', slot => {
+  const tests = [
+    ['hypothesis', 'How tests work', window.HypFoundations],
+    ['errors', 'Errors and power', window.HypAsphalt],
+    ['one-sample', 'One sample', window.HypTests],
+    ['two-samples', 'Two samples', window.HypTests],
+    ['nonparametric', 'Non-parametric tests', window.HypNonparametric],
+    ['hypothesis-exercises', 'Exercises', window.HypQuiz]
+  ];
+  function register(lessons, course, pdf, back) {
+   for (const [index, [id, title, module]] of lessons.entries()) {
+    groups[id] = lessons[0][0];
+    pages[id] = [title + ' · ' + course, slot => {
       const next = lessons[index + 1];
-      slot.innerHTML = `<nav class="ci-tabs" aria-label="Confidence intervals">
+      slot.innerHTML = `<nav class="ci-tabs" aria-label="${course}">
         ${lessons.map(([route,label]) => `<a href="#${route}" ${route===id?'aria-current="page"':''}>${label}</a>`).join('')}
       </nav><div class="ci-body"></div><div class="ci-actions">
-        <a download="Confidence intervals - Ioannis Tzachristas.pdf" href="${OptUI.asset('materials/confidence-intervals.pdf')}">Download lecture PDF</a>
-        ${next ? `<a class="btn primary" href="#${next[0]}">Next · ${next[1]} →</a>` : '<a class="btn" href="#confidence">Back to sampling</a>'}
+        <a download="${course} - Ioannis Tzachristas.pdf" href="${OptUI.asset('materials/'+pdf)}">Download lecture PDF</a>
+        ${next ? `<a class="btn primary" href="#${next[0]}">Next · ${next[1]} →</a>` : `<a class="btn" href="#${lessons[0][0]}">${back}</a>`}
       </div>`;
       return module.mount(slot.querySelector('.ci-body'),id);
     }];
+   }
   }
+  register(intervals, 'Confidence intervals', 'confidence-intervals.pdf', 'Back to sampling');
+  register(tests, 'Hypothesis testing', 'hypothesis-testing.pdf', 'Back to the traffic example');
   pages.downloads = ['Lecture downloads · Probability Lab', slot => CIStudy.downloads(slot)];
 
   let cleanup, frame;
   window.IntervalLab = {
     has: page => Object.hasOwn(pages, page),
+    group: page => groups[page],
     dispose() {
       cancelAnimationFrame(frame);
       cleanup?.();
@@ -5874,6 +7295,17 @@ return `<svg aria-hidden="true" viewBox="0 0 360 98" preserveAspectRatio="xMidYM
       <p>Ask 100 people. Ask another 100. How often does your interval catch the true average?</p></div>
       <div class="controls"><a class="btn primary" href="#confidence">Try it →</a><a class="btn" href="#exercises">Exercises</a></div>
     </section>
+<section class="ci-feature" aria-label="Hypothesis testing">
+      <svg viewBox="0 0 185 92" aria-hidden="true">
+        <path d="M140 53Q153 76 181 77H140Z" fill="var(--orange)" opacity=".7"/>
+        <path d="M4 77C57 77 57 11 92 11S127 77 181 77M4 77H181" fill="none" stroke="var(--teal)" stroke-width="2.75"/>
+        <path d="M140 25V78" stroke="var(--orange)" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="140" cy="54" r="4.25" fill="var(--orange)"/>
+      </svg>
+      <div><h2><a href="#hypothesis">Hypothesis testing</a></h2>
+      <p>A new mall opens. Traffic goes up. Could ordinary day-to-day changes explain the rise?</p></div>
+      <div class="controls"><a class="btn primary" href="#hypothesis">Try it →</a><a class="btn" href="#hypothesis-exercises">Exercises</a></div>
+    </section>
 <section id="experiments" class="catalog"><div class="catalog-head"><h2>Experiments</h2><div class="chips" aria-label="Filter experiments">${['All','Discrete','Continuous','Practice'].map(x=>`<button class="chip" data-filter="${x}">${x}</button>`).join('')}</div></div><div id="cards"></div></section>`;
         function filter() {
             document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === experimentsFilter));
@@ -5969,7 +7401,7 @@ return ()=>{cancelAnimationFrame(raf);observer.disconnect()};
 }
     function side() {
         document.body.classList.toggle('instructor', config.instructor);
-        $('#lecture-side').innerHTML = `<button class="btn side-toggle" style="display:none">Lecture navigation</button><div class="side-body"><p class="eyebrow">Lecture navigation</p>${cards.map(c => `<a href="${link(c[0])}" ${current === c[0] ? 'aria-current="page"' : ''}>${c[3]}</a>`).join('')}<a href="#confidence">Confidence intervals</a><a href="#exercises">Interval exercises</a><a href="#downloads">Downloads</a><p class="eyebrow">Lecture flow</p>${sections.map((s, i) => `<div class="small">${s[0]} · ${config.times[i]} min</div>`).join('')}</div>`;
+        $('#lecture-side').innerHTML = `<button class="btn side-toggle" style="display:none">Lecture navigation</button><div class="side-body"><p class="eyebrow">Lecture navigation</p>${cards.map(c => `<a href="${link(c[0])}" ${current === c[0] ? 'aria-current="page"' : ''}>${c[3]}</a>`).join('')}<a href="#confidence">Confidence intervals</a><a href="#exercises">Interval exercises</a><a href="#hypothesis">Hypothesis tests</a><a href="#hypothesis-exercises">Testing exercises</a><a href="#downloads">Downloads</a><p class="eyebrow">Lecture flow</p>${sections.map((s, i) => `<div class="small">${s[0]} · ${config.times[i]} min</div>`).join('')}</div>`;
         $('.side-toggle').onclick = () => $('#lecture-side').classList.toggle('open');
     }
     function setupDialog() {
@@ -6035,7 +7467,7 @@ return ()=>{cancelAnimationFrame(raf);observer.disconnect()};
         window.LabExtras?.dispose();
         const parts = location.hash.slice(1).split('/'), page = parts[0] || 'home';
         current = page === 'lab' ? parts[1] : page;
-        const nav = IntervalLab.has(page) ? (page === 'downloads' ? page : 'confidence') : page === 'explorer' || page === 'challenges' ? page : 'experiments';
+        const nav = IntervalLab.has(page) ? IntervalLab.group(page) : page === 'explorer' || page === 'challenges' ? page : 'experiments';
         document.querySelectorAll('[data-nav]').forEach(a => {
             if (a.dataset.nav === nav)
                 a.setAttribute('aria-current', 'page');
